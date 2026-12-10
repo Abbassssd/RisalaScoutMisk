@@ -3,16 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#5b168a">
+  <meta name="theme-color" content="#622599">
+
   <title>جمعية كشافة الرسالة الإسلامية | فوج الإمام الكاظم (ع)</title>
+
   <meta name="description" content="الصفحة الرسمية لفوج الإمام الكاظم (ع) - الشياح مارون مسك، جمعية كشافة الرسالة الإسلامية.">
 
   <link rel="icon" type="image/png" href="./LOGO KASHEF.png">
   <link rel="apple-touch-icon" href="./LOGO KASHEF.png">
+
+  <!-- Bootstrap RTL -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <style>
+
     @font-face {
       font-family: "Noor";
       src: url("./Noor Regular.ttf") format("truetype");
@@ -22,528 +29,1844 @@
     }
 
     :root {
-      --purple:#6E20A0;
-      --purple-dark:#3c0b59;
-      --purple-deep:#250536;
-      --purple-light:#9f56cb;
-      --white:#fff;
-      --ink:#281133;
-      --muted:#75677c;
-      --border:#eadff0;
-      --danger:#b42318;
-      --success:#067647;
+      --scout-purple: #622599;
+      --scout-dark: #34104f;
+      --scout-deep: #210a33;
+      --scout-light: #a66bd4;
+      --scout-green: #248557;
+      --scout-gold: #e9c46a;
+      --scout-white: #ffffff;
+      --scout-bg: #f7f4fa;
+      --scout-text: #302238;
+      --scout-muted: #82748c;
+      --scout-border: #e9e0ef;
+      --bs-body-font-family: "Noor", Arial, sans-serif;
     }
 
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      margin:0;
-      min-height:100vh;
-      overflow-x:hidden;
-      font-family:"Noor", Arial, sans-serif;
-      color:var(--white);
-      background:
-        radial-gradient(circle at 10% 10%, rgba(255,255,255,.12), transparent 25%),
-        radial-gradient(circle at 90% 35%, rgba(255,255,255,.08), transparent 28%),
-        linear-gradient(145deg,var(--purple-deep),var(--purple) 54%,#8f43bd);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      font-family: "Noor", Arial, sans-serif;
+      color: var(--scout-text);
+      background: var(--scout-bg);
     }
 
-    body::before {
-      content:"";
-      position:fixed;
-      inset:0;
-      z-index:-2;
-      opacity:.10;
-      background-image:
-        linear-gradient(30deg,rgba(255,255,255,.09) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.09) 87.5%),
-        linear-gradient(150deg,rgba(255,255,255,.09) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.09) 87.5%);
-      background-size:80px 140px;
+    a {
+      text-decoration: none;
     }
 
-    .orb {
-      position:fixed;
-      border-radius:50%;
-      pointer-events:none;
-      z-index:-1;
-      background:rgba(255,255,255,.08);
-      filter:blur(2px);
+    section[id] {
+      scroll-margin-top: 100px;
     }
-    .orb.one { width:240px;height:240px;right:-90px;top:-80px; }
-    .orb.two { width:180px;height:180px;left:-70px;bottom:12%; }
 
-    .site-shell {
-      width:min(100% - 28px, 940px);
-      margin:auto;
-      padding:30px 0 36px;
+    .main-container {
+      max-width: 1100px;
     }
+
+    .text-scout {
+      color: var(--scout-purple) !important;
+    }
+
+    .bg-scout {
+      background-color: var(--scout-purple) !important;
+    }
+
+    .btn-scout {
+      --bs-btn-color: #fff;
+      --bs-btn-bg: var(--scout-purple);
+      --bs-btn-border-color: var(--scout-purple);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: var(--scout-dark);
+      --bs-btn-hover-border-color: var(--scout-dark);
+      --bs-btn-active-color: #fff;
+      --bs-btn-active-bg: var(--scout-dark);
+      --bs-btn-active-border-color: var(--scout-dark);
+
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: bold;
+      transition: all .25s ease;
+    }
+
+    .btn-scout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(98, 37, 153, .25);
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .scout-navbar {
+      background: rgba(255, 255, 255, .96);
+      border-bottom: 1px solid var(--scout-border);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 4px 25px rgba(52, 16, 79, .04);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--scout-dark);
+    }
+
+    .navbar-brand:hover {
+      color: var(--scout-purple);
+    }
+
+    .navbar-logo {
+      width: 47px;
+      height: 47px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: .9rem;
+      font-weight: bold;
+    }
+
+    .brand-subtitle {
+      display: block;
+      font-size: .72rem;
+      color: var(--scout-muted);
+      margin-top: 2px;
+    }
+
+    .navbar .nav-link {
+      color: var(--scout-text);
+      font-size: .9rem;
+      padding: 10px 15px !important;
+      border-radius: 10px;
+    }
+
+    .navbar .nav-link:hover {
+      color: var(--scout-purple);
+      background: #f2eaf8;
+    }
+
+    .navbar-toggler {
+      border: 1px solid var(--scout-border);
+      border-radius: 12px;
+      box-shadow: none !important;
+    }
+
+    /* =========================
+       HERO SECTION
+    ========================= */
 
     .hero {
-      position:relative;
-      overflow:hidden;
-      text-align:center;
-      padding:36px 24px 32px;
-      border:1px solid rgba(255,255,255,.16);
-      border-radius:34px;
-      background:rgba(255,255,255,.09);
-      box-shadow:0 25px 70px rgba(0,0,0,.25);
-      backdrop-filter:blur(14px);
-    }
-
-    .logo {
-      width:116px;height:116px;
-      margin:0 auto 18px;
-      display:grid;place-items:center;
-      border-radius:50%;
-      background:#fff;
-      box-shadow:0 0 0 8px rgba(255,255,255,.13),0 16px 40px rgba(0,0,0,.28);
-    }
-    .logo img { width:94px;height:94px;object-fit:contain; }
-
-    .scout-badge {
-      display:inline-flex;align-items:center;gap:8px;
-      padding:8px 15px;
-      border-radius:999px;
-      color:var(--purple);
-      background:#fff;
-      font-size:.82rem;
-      font-weight:900;
-      margin-bottom:14px;
-    }
-    .hero h1 { margin:0;font-size:clamp(1.65rem,5vw,2.7rem);font-weight:900;line-height:1.5; }
-    .hero .tagline { margin-top:8px;font-size:clamp(1rem,3vw,1.25rem);font-weight:800; }
-    .hero .desc { margin:8px 0 0;color:rgba(255,255,255,.75); }
-
-    .section-title {
-      display:flex;align-items:center;gap:10px;
-      margin:27px 4px 13px;
-      color:rgba(255,255,255,.8);
-      font-size:.88rem;font-weight:900;
-    }
-    .section-title::after {
-      content:"";height:1px;flex:1;
-      background:linear-gradient(270deg,rgba(255,255,255,.3),transparent);
-    }
-
-    .links {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:13px;
-    }
-    .link-card {
-      position:relative;
-      display:flex;align-items:center;
-      min-height:92px;
-      padding:14px 16px;
-      color:#fff;text-decoration:none;
-      border:1px solid rgba(255,255,255,.13);
-      border-radius:23px;
-      background:rgba(255,255,255,.075);
-      box-shadow:0 12px 30px rgba(0,0,0,.15);
-      transition:.25s ease;
-      overflow:hidden;
-    }
-    .link-card:hover {
-      color:#fff;
-      transform:translateY(-3px);
-      background:rgba(255,255,255,.13);
-      border-color:rgba(255,255,255,.28);
-    }
-    .link-card.special { grid-column:1/-1; background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.07)); }
-    .icon-box {
-      flex:0 0 54px;width:54px;height:54px;
-      display:grid;place-items:center;
-      margin-left:14px;
-      border-radius:18px;
-      color:var(--purple);
-      font-size:1.55rem;
-      background:linear-gradient(145deg,#fff,#f1e4f7);
-      box-shadow:0 9px 22px rgba(0,0,0,.2);
-    }
-    .link-copy { flex:1;min-width:0; }
-    .link-title { display:block;font-size:1rem;font-weight:900; }
-    .link-subtitle { display:block;margin-top:4px;color:rgba(255,255,255,.65);font-size:.79rem;line-height:1.5; }
-    .arrow { margin-right:10px;color:rgba(255,255,255,.65);transform:scaleX(-1); }
-
-    /* Professional login section */
-    .login-section {
-      margin-top:34px;
-      padding:clamp(18px,4vw,32px);
-      border-radius:34px;
-      background:rgba(255,255,255,.09);
-      border:1px solid rgba(255,255,255,.16);
-      box-shadow:0 25px 70px rgba(0,0,0,.22);
-      backdrop-filter:blur(14px);
-    }
-    .login-shell {
-      overflow:hidden;
-      display:grid;
-      grid-template-columns:.9fr 1.1fr;
-      min-height:470px;
-      border-radius:28px;
-      background:#fff;
-      box-shadow:0 20px 55px rgba(24,3,34,.24);
-      color:var(--ink);
-    }
-    .login-brand {
-      position:relative;
-      overflow:hidden;
-      display:flex;flex-direction:column;
-      justify-content:center;
-      padding:38px;
-      color:#fff;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: #fff;
+      border-radius: 30px;
       background:
-        radial-gradient(circle at 15% 10%,rgba(255,255,255,.18),transparent 30%),
-        linear-gradient(145deg,var(--purple-dark),var(--purple),#8b39ba);
+        radial-gradient(
+          circle at 15% 15%,
+          rgba(255, 255, 255, .12),
+          transparent 30%
+        ),
+        linear-gradient(
+          135deg,
+          var(--scout-deep),
+          var(--scout-purple) 65%,
+          #9054bc
+        );
+      box-shadow: 0 20px 50px rgba(52, 16, 79, .20);
     }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .12);
+      top: -180px;
+      left: -100px;
+      box-shadow:
+        0 0 0 45px rgba(255, 255, 255, .035),
+        0 0 0 90px rgba(255, 255, 255, .025);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 300px;
+      height: 300px;
+      bottom: -200px;
+      right: -100px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .hero-logo {
+      width: 135px;
+      height: 135px;
+      padding: 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow:
+        0 0 0 9px rgba(255, 255, 255, .12),
+        0 15px 40px rgba(0, 0, 0, .2);
+    }
+
+    .hero-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--scout-gold);
+      background: rgba(255, 255, 255, .09);
+      border: 1px solid rgba(233, 196, 106, .35);
+      border-radius: 50px;
+      padding: 9px 18px;
+      font-size: .85rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 4.5vw, 2.9rem);
+      line-height: 1.6;
+      font-weight: bold;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, .87);
+      font-size: clamp(1rem, 2.7vw, 1.3rem);
+      line-height: 1.8;
+    }
+
+    .hero-values {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .value-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: rgba(255, 255, 255, .9);
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: .85rem;
+    }
+
+    /* =========================
+       SECTION HEADINGS
+    ========================= */
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading-icon {
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #eee4f6;
+      color: var(--scout-purple);
+      font-size: 1.2rem;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--scout-dark);
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .section-heading p {
+      color: var(--scout-muted);
+      margin: 4px 0 0;
+      font-size: .8rem;
+    }
+
+    /* =========================
+       MUBADARA SECTION
+    ========================= */
+
+    .initiative-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 26px;
+      background: linear-gradient(
+        125deg,
+        #fff 55%,
+        #f2e8fa
+      );
+      border: 1px solid #e3d1ef;
+      box-shadow: 0 10px 35px rgba(52, 16, 79, .07);
+    }
+
+    .initiative-card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(98, 37, 153, .035);
+      left: -100px;
+      bottom: -140px;
+    }
+
+    .initiative-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #17633f;
+      background: #e5f5ec;
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-size: .78rem;
+      font-weight: bold;
+    }
+
+    .initiative-title {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      color: var(--scout-dark);
+      font-weight: bold;
+      line-height: 1.6;
+    }
+
+    .initiative-description {
+      color: #74637e;
+      font-size: .95rem;
+      line-height: 2;
+      max-width: 550px;
+    }
+
+    .initiative-visual {
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .initiative-icon {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 145px;
+      height: 145px;
+      border-radius: 38px;
+      background: linear-gradient(
+        135deg,
+        var(--scout-dark),
+        var(--scout-purple),
+        var(--scout-light)
+      );
+      color: #fff;
+      font-size: 4rem;
+      transform: rotate(-8deg);
+      box-shadow: 0 18px 40px rgba(98, 37, 153, .25);
+    }
+
+    .initiative-icon > i {
+      transform: rotate(8deg);
+    }
+
+    .initiative-heart {
+      position: absolute;
+      bottom: -13px;
+      left: -15px;
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: var(--scout-green);
+      color: #fff;
+      border: 5px solid #fff;
+      font-size: 1.25rem;
+    }
+
+    .initiative-feature {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--scout-purple);
+      font-size: .8rem;
+    }
+
+    /* =========================
+       SOCIAL MEDIA CARDS
+    ========================= */
+
+    .social-card {
+      --social-color: var(--scout-purple);
+      --social-bg: #f0e6f8;
+
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-height: 110px;
+      height: 100%;
+      padding: 20px;
+      color: var(--scout-text);
+      background: #fff;
+      border: 1px solid var(--scout-border);
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(52, 16, 79, .035);
+      transition: all .25s ease;
+    }
+
+    .social-card:hover {
+      color: var(--scout-text);
+      border-color: var(--social-color);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(52, 16, 79, .09);
+    }
+
+    .social-icon {
+      width: 57px;
+      height: 57px;
+      flex-shrink: 0;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      background: var(--social-bg);
+      color: var(--social-color);
+      font-size: 1.6rem;
+      transition: all .25s ease;
+    }
+
+    .social-card:hover .social-icon {
+      color: #fff;
+      background: var(--social-color);
+    }
+
+    .social-copy {
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .social-title {
+      display: block;
+      color: var(--scout-dark);
+      font-size: .98rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .social-description {
+      display: block;
+      color: var(--scout-muted);
+      font-size: .79rem;
+      line-height: 1.7;
+    }
+
+    .social-arrow {
+      color: var(--scout-muted);
+      font-size: 1rem;
+      transition: transform .25s ease;
+    }
+
+    .social-card:hover .social-arrow {
+      transform: translateX(-4px);
+      color: var(--social-color);
+    }
+
+    .whatsapp {
+      --social-color: #128c5e;
+      --social-bg: #e5f8ee;
+    }
+
+    .instagram {
+      --social-color: #c13584;
+      --social-bg: #fce9f4;
+    }
+
+    .facebook {
+      --social-color: #1877f2;
+      --social-bg: #e8f1ff;
+    }
+
+    .tiktok {
+      --social-color: #202020;
+      --social-bg: #f0f0f0;
+    }
+
+    .email {
+      --social-color: #8050b0;
+      --social-bg: #f1e8fa;
+    }
+
+    /* =========================
+       ADMIN LOGIN
+    ========================= */
+
+    .login-card {
+      overflow: hidden;
+      border: 1px solid var(--scout-border);
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: 0 12px 40px rgba(52, 16, 79, .08);
+    }
+
+    .login-brand {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 430px;
+      height: 100%;
+      color: #fff;
+      background: linear-gradient(
+        145deg,
+        var(--scout-deep),
+        var(--scout-purple)
+      );
+    }
+
     .login-brand::after {
-      content:"";
-      position:absolute;
-      width:220px;height:220px;
-      left:-90px;bottom:-100px;
-      border:1px solid rgba(255,255,255,.18);
-      border-radius:50%;
-      box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 70px rgba(255,255,255,.03);
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 250px;
+      height: 250px;
+      bottom: -140px;
+      left: -80px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .15);
+      box-shadow:
+        0 0 0 40px rgba(255, 255, 255, .04),
+        0 0 0 80px rgba(255, 255, 255, .025);
     }
-    .mini-logo {
-      width:78px;height:78px;
-      display:grid;place-items:center;
-      margin-bottom:24px;
-      border-radius:22px;
-      background:#fff;
-      box-shadow:0 12px 30px rgba(0,0,0,.18);
-    }
-    .mini-logo img { width:62px;height:62px;object-fit:contain; }
-    .login-brand small { color:rgba(255,255,255,.7);font-size:.85rem; }
-    .login-brand h2 { margin:8px 0 12px;font-size:1.7rem;font-weight:900;line-height:1.5; }
-    .login-brand p { margin:0;color:rgba(255,255,255,.72);line-height:1.9;font-size:.92rem; }
 
-    .login-form-panel {
-      padding:clamp(28px,5vw,50px);
-      display:flex;flex-direction:column;justify-content:center;
+    .login-logo {
+      width: 83px;
+      height: 83px;
+      border-radius: 22px;
+      background: #fff;
+      padding: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
     }
-    .secure-pill {
-      width:max-content;
-      display:inline-flex;align-items:center;gap:8px;
-      padding:7px 12px;
-      margin-bottom:13px;
-      border-radius:999px;
-      color:var(--purple);
-      background:#f5ebfa;
-      font-size:.8rem;font-weight:800;
+
+    .login-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
-    .secure-dot { width:8px;height:8px;border-radius:50%;background:#18a66a;box-shadow:0 0 0 4px #dcf8eb; }
-    .login-form-panel h3 { margin:0;font-size:1.7rem;font-weight:900;color:var(--purple-dark); }
-    .login-intro { margin:7px 0 25px;color:var(--muted);font-size:.9rem;line-height:1.7; }
-    .form-label { color:#4b245b;font-size:.88rem;font-weight:800;margin-bottom:7px; }
-    .input-wrap { position:relative; }
-    .form-control {
-      height:56px;
-      padding:0 48px 0 48px;
-      border:1px solid var(--border);
-      border-radius:16px;
-      color:var(--ink);
-      background:#fcfafd;
-      box-shadow:none!important;
-      font-size:1rem;
+
+    .login-brand p {
+      color: rgba(255, 255, 255, .72);
+      line-height: 2;
+      font-size: .9rem;
     }
-    .form-control:focus { border-color:var(--purple);background:#fff; }
-    .field-icon {
-      position:absolute;right:17px;top:50%;transform:translateY(-50%);
-      color:var(--purple);z-index:5;font-size:1.05rem;pointer-events:none;
+
+    .login-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .85rem;
+      color: rgba(255, 255, 255, .85);
     }
-    .toggle-password {
-      position:absolute;left:12px;top:50%;transform:translateY(-50%);
-      width:38px;height:38px;border:0;border-radius:10px;
-      color:var(--purple);background:transparent;z-index:5;
+
+    .login-feature i {
+      color: var(--scout-gold);
     }
-    .btn-login {
-      width:100%;height:57px;
-      margin-top:5px;
-      border:0;border-radius:16px;
-      color:#fff!important;
-      font-size:1rem;font-weight:900;
-      background:linear-gradient(135deg,var(--purple-dark),var(--purple-light));
-      box-shadow:0 14px 28px rgba(110,32,160,.24);
-      transition:.25s ease;
+
+    .login-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 50px;
+      background: #f0e7f7;
+      color: var(--scout-purple);
+      font-size: .8rem;
     }
-    .btn-login:hover:not(:disabled) { transform:translateY(-2px);box-shadow:0 18px 35px rgba(110,32,160,.32); }
-    .btn-login:disabled { opacity:.65;cursor:wait; }
+
+    .login-title {
+      color: var(--scout-dark);
+      font-weight: bold;
+      font-size: 1.8rem;
+    }
+
+    .form-label {
+      color: var(--scout-text);
+      font-size: .9rem;
+      font-weight: bold;
+    }
+
+    .login-input-group {
+      overflow: hidden;
+      border-radius: 13px;
+      border: 1px solid var(--scout-border);
+      background: #faf8fc;
+      transition: all .2s ease;
+    }
+
+    .login-input-group:focus-within {
+      border-color: var(--scout-purple);
+      box-shadow: 0 0 0 4px rgba(98, 37, 153, .08);
+    }
+
+    .login-input-group .input-group-text {
+      background: transparent;
+      border: none;
+      color: var(--scout-purple);
+      padding: 0 16px;
+    }
+
+    .login-input-group .form-control {
+      height: 55px;
+      background: transparent;
+      border: 0;
+      box-shadow: none !important;
+      color: var(--scout-text);
+      font-size: .95rem;
+    }
+
+    .login-input-group .form-control::placeholder {
+      color: #a89bb0;
+    }
+
+    .password-toggle {
+      color: var(--scout-purple);
+      border: none;
+      padding: 0 16px;
+      background: transparent;
+    }
+
+    .password-toggle:hover {
+      color: var(--scout-dark);
+      background: #f0e7f7;
+    }
+
+    .login-button {
+      min-height: 55px;
+      font-size: 1rem;
+    }
+
     .login-message {
-      display:none;margin-top:14px;padding:12px 14px;border-radius:12px;
-      text-align:center;font-size:.84rem;font-weight:800;line-height:1.6;
-    }
-    .login-message.error { display:block;color:var(--danger);background:#fff1f0;border:1px solid #fecdca; }
-    .login-message.success { display:block;color:var(--success);background:#ecfdf3;border:1px solid #abefc6; }
-    .security-note { margin:18px 0 0;color:#8a7d90;text-align:center;font-size:.78rem; }
-
-    footer { padding:26px 8px 5px;text-align:center;color:rgba(255,255,255,.52);font-size:.78rem; }
-    footer strong { color:#fff; }
-
-    @media (max-width:760px) {
-      .links { grid-template-columns:1fr; }
-      .link-card.special { grid-column:auto; }
-      .login-shell { grid-template-columns:1fr; }
-      .login-brand { display:none; }
-      .login-form-panel { padding:30px 22px; }
-      .site-shell { width:min(100% - 22px,940px);padding-top:18px; }
-      .hero { padding:28px 17px 25px;border-radius:27px; }
-      .login-section { padding:12px;border-radius:27px; }
-      .login-shell { border-radius:21px; }
+      display: none;
+      margin-top: 15px;
+      font-size: .85rem;
+      border-radius: 12px;
+      line-height: 1.8;
     }
 
-    @media (max-width:390px) {
-      .logo { width:100px;height:100px; }
-      .logo img { width:80px;height:80px; }
-      .link-card { padding:12px;border-radius:19px; }
-      .icon-box { flex-basis:48px;width:48px;height:48px;margin-left:11px; }
+    .login-message.error {
+      display: block;
+      color: #b42318;
+      background: #fff1f0;
+      border: 1px solid #fecdc9;
+      padding: 12px;
     }
 
-    @media (prefers-reduced-motion:reduce) {
-      * { scroll-behavior:auto!important;transition:none!important; }
+    .login-message.success {
+      display: block;
+      color: #067647;
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      padding: 12px;
     }
+
+    .security-note {
+      color: var(--scout-muted);
+      font-size: .78rem;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    .site-footer {
+      color: rgba(255, 255, 255, .7);
+      background: var(--scout-deep);
+    }
+
+    .footer-logo {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+      padding: 8px;
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .footer-social {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .12);
+      transition: all .25s ease;
+    }
+
+    .footer-social:hover {
+      color: var(--scout-deep);
+      background: var(--scout-gold);
+      border-color: var(--scout-gold);
+      transform: translateY(-3px);
+    }
+
+    .footer-divider {
+      border-color: rgba(255, 255, 255, .16);
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 767.98px) {
+
+      .hero {
+        border-radius: 23px;
+      }
+
+      .hero-logo {
+        width: 110px;
+        height: 110px;
+      }
+
+      .hero-values {
+        gap: 7px;
+      }
+
+      .value-item {
+        padding: 7px 12px;
+        font-size: .75rem;
+      }
+
+      .initiative-visual {
+        min-height: 170px;
+      }
+
+      .initiative-icon {
+        width: 115px;
+        height: 115px;
+        font-size: 3rem;
+        border-radius: 30px;
+      }
+
+      .initiative-card {
+        border-radius: 22px;
+      }
+
+      .social-card {
+        min-height: 95px;
+        padding: 15px;
+        gap: 12px;
+      }
+
+      .social-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.4rem;
+        border-radius: 14px;
+      }
+
+      .login-card {
+        border-radius: 22px;
+      }
+
+      .navbar-collapse {
+        padding-top: 15px;
+        padding-bottom: 10px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
+
 <body>
-  <div class="orb one"></div>
-  <div class="orb two"></div>
 
-  <main class="site-shell">
-    <section class="hero">
-      <div class="logo"><img src="./LOGO KASHEF.png" alt="شعار فوج الإمام الكاظم (ع)"></div>
-      <div class="scout-badge"><i class="bi bi-stars"></i> كشاف دوماً مستعد</div>
-      <h1>جمعية كشافة الرسالة الإسلامية</h1>
-      <div class="tagline">فوج الإمام الكاظم (ع) - الشياح مارون مسك</div>
-      <p class="desc">مغامرة • خدمة • قيادة</p>
-    </section>
+  <!-- =========================
+       NAVIGATION
+  ========================== -->
 
-    <div class="section-title"><i class="bi bi-chat-heart-fill"></i> انضم إلى مجتمعنا</div>
-    <div class="links">
-      <a class="link-card special" href="https://chat.whatsapp.com/FG38J7rySja5vX4jMWk8bG?mode=gi_t" target="_blank" rel="noopener noreferrer">
-        <span class="icon-box"><i class="bi bi-people-fill"></i></span>
-        <span class="link-copy"><span class="link-title">انضم إلى مجموعة واتساب</span><span class="link-subtitle">الأنشطة والإعلانات والمغامرات الكشفية</span></span>
-        <i class="bi bi-arrow-up-right arrow"></i>
-      </a>
-      <a class="link-card" href="https://wa.me/96176813123?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D9%81%D9%88%D8%AC." target="_blank" rel="noopener noreferrer">
-        <span class="icon-box"><i class="bi bi-whatsapp"></i></span>
-        <span class="link-copy"><span class="link-title">تواصل معنا عبر واتساب</span><span class="link-subtitle">أرسل لنا رسالة مباشرة</span></span>
-        <i class="bi bi-arrow-up-right arrow"></i>
-      </a>
-    </div>
+  <nav class="navbar navbar-expand-lg scout-navbar sticky-top py-2">
+    <div class="container main-container">
 
-    <div class="section-title"><i class="bi bi-broadcast-pin"></i> تابع مسيرتنا</div>
-    <div class="links">
-      <a class="link-card" href="https://www.instagram.com/risalascout_misk?igsh=anRzazlyMWk8bG&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
-        <span class="icon-box"><i class="bi bi-instagram"></i></span>
-        <span class="link-copy"><span class="link-title">إنستغرام</span><span class="link-subtitle">صور، ريلز وذكريات كشفية</span></span>
-        <i class="bi bi-arrow-up-right arrow"></i>
-      </a>
-      <a class="link-card" href="https://www.facebook.com/share/1EBpw347qB/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-        <span class="icon-box"><i class="bi bi-facebook"></i></span>
-        <span class="link-copy"><span class="link-title">فيسبوك</span><span class="link-subtitle">أخبار، فعاليات وتحديثات الفوج</span></span>
-        <i class="bi bi-arrow-up-right arrow"></i>
-      </a>
-      <a class="link-card" href="https://www.tiktok.com/@risalascout_misk?_r=1&amp;_t=ZS-981JjfdDDPh" target="_blank" rel="noopener noreferrer">
-        <span class="icon-box"><i class="bi bi-tiktok"></i></span>
-        <span class="link-copy"><span class="link-title">تيك توك</span><span class="link-subtitle">لحظات كشفية ممتعة وفيديوهات قصيرة</span></span>
-        <i class="bi bi-arrow-up-right arrow"></i>
-      </a>
-      <a class="link-card" href="mailto:Risalascoutmisk@gmail.com">
-        <span class="icon-box"><i class="bi bi-envelope-fill"></i></span>
-        <span class="link-copy"><span class="link-title">راسلنا عبر البريد الإلكتروني</span><span class="link-subtitle">للاستفسارات، التعاون والتسجيل</span></span>
-        <i class="bi bi-arrow-up-right arrow"></i>
-      </a>
-    </div>
+      <a class="navbar-brand" href="#home">
 
-    <section class="login-section" id="login">
-      <div class="section-title" style="margin-top:0"><i class="bi bi-shield-lock-fill"></i> البوابة الإدارية</div>
-      <div class="login-shell">
-        <div class="login-brand">
-          <div class="mini-logo"><img src="./LOGO KASHEF.png" alt=""></div>
-          <small>بوابة الإدارة الداخلية</small>
-          <h2>إدارة الفوج<br>بشكل آمن ومنظّم</h2>
-          <p>هذه المنطقة مخصصة للقادة والإدارة المصرّح لهم بالدخول إلى نظام إدارة الفوج.</p>
+        <img
+          src="./LOGO KASHEF.png"
+          class="navbar-logo"
+          alt="شعار كشافة الرسالة الإسلامية"
+        >
+
+        <div>
+          <span class="brand-name">
+            فوج الإمام الكاظم (ع)
+          </span>
+
+          <span class="brand-subtitle">
+            الشياح - مارون مسك
+          </span>
         </div>
 
-        <div class="login-form-panel">
-          <div class="secure-pill"><span class="secure-dot"></span> بوابة داخلية آمنة</div>
-          <h3>تسجيل الدخول</h3>
-          <p class="login-intro">أدخل بيانات حسابك للوصول إلى لوحة الإدارة.</p>
+      </a>
 
-          <form id="loginForm" novalidate>
-            <div class="mb-3">
-              <label for="username" class="form-label">اسم المستخدم</label>
-              <div class="input-wrap">
-                <i class="bi bi-person field-icon"></i>
-                <input type="text" id="username" class="form-control text-end" placeholder="ادخل Username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-              </div>
-            </div>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="فتح القائمة"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-            <div class="mb-3">
-              <label for="password" class="form-label">كلمة المرور</label>
-              <div class="input-wrap">
-                <i class="bi bi-lock field-icon"></i>
-                <input type="password" id="password" class="form-control text-end" placeholder="أدخل كلمة المرور" autocomplete="current-password" required>
-                <button type="button" id="togglePasswordButton" class="toggle-password" aria-label="إظهار كلمة المرور"><i class="bi bi-eye"></i></button>
-              </div>
-            </div>
+      <div class="collapse navbar-collapse" id="mainNavbar">
 
-            <button type="submit" id="loginButton" class="btn btn-login">
-              <span id="loginButtonText">تسجيل الدخول</span>
-            </button>
-            <div id="loginMessage" class="login-message" role="alert"></div>
-          </form>
-          <p class="security-note"><i class="bi bi-shield-check"></i> الدخول مخصص للحسابات المصرّح لها فقط.</p>
-        </div>
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+
+          <li class="nav-item">
+            <a class="nav-link" href="#home">
+              <i class="bi bi-house-door me-1"></i>
+              الرئيسية
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#initiative">
+              <i class="bi bi-heart me-1"></i>
+              المبادرة
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#community">
+              <i class="bi bi-people me-1"></i>
+              تواصل معنا
+            </a>
+          </li>
+
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-scout btn-sm" href="#login">
+              <i class="bi bi-person-lock me-1"></i>
+              البوابة الإدارية
+            </a>
+          </li>
+
+        </ul>
+
       </div>
+
+    </div>
+  </nav>
+
+
+  <main class="container main-container py-4 py-lg-5">
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section
+      class="hero text-center px-3 px-md-5 py-5"
+      id="home"
+    >
+
+      <div class="hero-logo mx-auto mb-4">
+        <img
+          src="./LOGO KASHEF.png"
+          alt="شعار فوج الإمام الكاظم (ع)"
+        >
+      </div>
+
+      <div class="hero-badge mb-3">
+        <i class="bi bi-stars"></i>
+        كشاف دوماً مستعد
+      </div>
+
+      <h1 class="hero-title mb-2">
+        جمعية كشافة الرسالة الإسلامية
+      </h1>
+
+      <p class="hero-subtitle mb-4">
+        فوج الإمام الكاظم (ع)
+        <br>
+        الشياح - مارون مسك
+      </p>
+
+      <div class="hero-values">
+
+        <div class="value-item">
+          <i class="bi bi-compass"></i>
+          مغامرة
+        </div>
+
+        <div class="value-item">
+          <i class="bi bi-heart-fill"></i>
+          خدمة
+        </div>
+
+        <div class="value-item">
+          <i class="bi bi-flag-fill"></i>
+          قيادة
+        </div>
+
+      </div>
+
     </section>
 
-    <footer>© 2026 <strong>جمعية كشافة الرسالة الإسلامية</strong> · دائماً مستعدون للمغامرة القادمة.</footer>
+
+    <!-- =========================
+         MUBADARA / INITIATIVE
+
+         Replace the title, description
+         and initiative URL below.
+         Initiative information is
+         placeholder content.
+    ========================== -->
+
+    <section class="mt-5" id="initiative">
+
+      <div class="section-heading">
+
+        <div class="section-heading-icon">
+          <i class="bi bi-heart-pulse-fill"></i>
+        </div>
+
+        <div>
+          <h2>المبادرات الكشفية</h2>
+          <p>معاً نصنع الفرق ونخدم مجتمعنا</p>
+        </div>
+
+      </div>
+
+      <div class="initiative-card">
+
+        <div class="row g-0 align-items-center">
+
+          <div class="col-md-8">
+
+            <div class="p-4 p-lg-5">
+
+              <span class="initiative-label mb-3">
+                <i class="bi bi-heart-fill"></i>
+                مبادرة كشفية
+              </span>
+
+              <!-- CHANGE INITIATIVE NAME HERE -->
+
+              <h2 class="initiative-title mb-3">
+                مبادرتنا الكشفية
+              </h2>
+
+              <!-- CHANGE INITIATIVE DESCRIPTION HERE -->
+
+              <p class="initiative-description mb-4">
+                انطلاقاً من رسالتنا الكشفية وقيم العطاء
+                والخدمة، نسعى معاً إلى تعزيز روح التعاون
+                والتكافل والمساهمة في بناء مجتمع أفضل.
+                كن جزءاً من المبادرة وساهم معنا في صنع الفرق.
+              </p>
+
+              <div class="d-flex flex-wrap gap-3 mb-4">
+
+                <span class="initiative-feature">
+                  <i class="bi bi-check-circle-fill"></i>
+                  خدمة المجتمع
+                </span>
+
+                <span class="initiative-feature">
+                  <i class="bi bi-check-circle-fill"></i>
+                  روح المبادرة
+                </span>
+
+                <span class="initiative-feature">
+                  <i class="bi bi-check-circle-fill"></i>
+                  العمل التطوعي
+                </span>
+
+              </div>
+
+              <!--
+                Replace ./mubadara.html with
+                your actual initiative page
+                or registration form URL.
+              -->
+
+              <a
+                href="./mubadara.html"
+                class="btn btn-scout d-inline-flex align-items-center gap-3"
+              >
+                <i class="bi bi-heart"></i>
+                اكتشف المبادرة وشارك معنا
+                <i class="bi bi-arrow-left"></i>
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-4">
+
+            <div class="initiative-visual pb-4 pb-md-0">
+
+              <div class="initiative-icon">
+
+                <i class="bi bi-people-fill"></i>
+
+                <span class="initiative-heart">
+                  <i class="bi bi-heart-fill"></i>
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         COMMUNITY
+    ========================== -->
+
+    <section class="mt-5" id="community">
+
+      <div class="section-heading">
+
+        <div class="section-heading-icon">
+          <i class="bi bi-chat-heart-fill"></i>
+        </div>
+
+        <div>
+          <h2>انضم إلى مجتمعنا</h2>
+          <p>كن على تواصل دائم معنا</p>
+        </div>
+
+      </div>
+
+      <div class="row g-3">
+
+        <!-- WhatsApp Group -->
+
+        <div class="col-12 col-md-6">
+
+          <a
+            class="social-card whatsapp"
+            href="https://chat.whatsapp.com/FG38J7rySja5vX4jMWk8bG?mode=gi_t"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <span class="social-icon">
+              <i class="bi bi-people-fill"></i>
+            </span>
+
+            <span class="social-copy">
+
+              <span class="social-title">
+                انضم إلى مجموعة واتساب
+              </span>
+
+              <span class="social-description">
+                الأنشطة والإعلانات والمغامرات الكشفية
+              </span>
+
+            </span>
+
+            <i class="bi bi-arrow-left social-arrow"></i>
+
+          </a>
+
+        </div>
+
+        <!-- WhatsApp Direct Message -->
+
+        <div class="col-12 col-md-6">
+
+          <a
+            class="social-card whatsapp"
+            href="https://wa.me/96176813123?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D9%81%D9%88%D8%AC."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <span class="social-icon">
+              <i class="bi bi-whatsapp"></i>
+            </span>
+
+            <span class="social-copy">
+
+              <span class="social-title">
+                تواصل معنا عبر واتساب
+              </span>
+
+              <span class="social-description">
+                للاستفسارات والتسجيل والتواصل المباشر
+              </span>
+
+            </span>
+
+            <i class="bi bi-arrow-left social-arrow"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         SOCIAL MEDIA
+    ========================== -->
+
+    <section class="mt-5" id="social">
+
+      <div class="section-heading">
+
+        <div class="section-heading-icon">
+          <i class="bi bi-broadcast-pin"></i>
+        </div>
+
+        <div>
+          <h2>تابع مسيرتنا</h2>
+          <p>لحظات كشفية، ذكريات وإنجازات</p>
+        </div>
+
+      </div>
+
+      <div class="row g-3">
+
+        <!-- Instagram -->
+
+        <div class="col-12 col-md-6">
+
+          <a
+            class="social-card instagram"
+            href="https://www.instagram.com/risalascout_misk?igsh=anRzazlyMWk8bG&amp;utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <span class="social-icon">
+              <i class="bi bi-instagram"></i>
+            </span>
+
+            <span class="social-copy">
+
+              <span class="social-title">
+                إنستغرام
+              </span>
+
+              <span class="social-description">
+                صور، ريلز وذكريات كشفية
+              </span>
+
+            </span>
+
+            <i class="bi bi-arrow-left social-arrow"></i>
+
+          </a>
+
+        </div>
+
+        <!-- Facebook -->
+
+        <div class="col-12 col-md-6">
+
+          <a
+            class="social-card facebook"
+            href="https://www.facebook.com/share/1EBpw347qB/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <span class="social-icon">
+              <i class="bi bi-facebook"></i>
+            </span>
+
+            <span class="social-copy">
+
+              <span class="social-title">
+                فيسبوك
+              </span>
+
+              <span class="social-description">
+                أخبار، فعاليات وتحديثات الفوج
+              </span>
+
+            </span>
+
+            <i class="bi bi-arrow-left social-arrow"></i>
+
+          </a>
+
+        </div>
+
+        <!-- TikTok -->
+
+        <div class="col-12 col-md-6">
+
+          <a
+            class="social-card tiktok"
+            href="https://www.tiktok.com/@risalascout_misk?_r=1&amp;_t=ZS-981JjfdDDPh"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <span class="social-icon">
+              <i class="bi bi-tiktok"></i>
+            </span>
+
+            <span class="social-copy">
+
+              <span class="social-title">
+                تيك توك
+              </span>
+
+              <span class="social-description">
+                لحظات كشفية ممتعة وفيديوهات قصيرة
+              </span>
+
+            </span>
+
+            <i class="bi bi-arrow-left social-arrow"></i>
+
+          </a>
+
+        </div>
+
+        <!-- Email -->
+
+        <div class="col-12 col-md-6">
+
+          <a
+            class="social-card email"
+            href="mailto:Risalascoutmisk@gmail.com"
+          >
+
+            <span class="social-icon">
+              <i class="bi bi-envelope-fill"></i>
+            </span>
+
+            <span class="social-copy">
+
+              <span class="social-title">
+                البريد الإلكتروني
+              </span>
+
+              <span class="social-description">
+                للاستفسارات والتعاون والتسجيل
+              </span>
+
+            </span>
+
+            <i class="bi bi-arrow-left social-arrow"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         ADMINISTRATIVE PORTAL
+    ========================== -->
+
+    <section class="mt-5 mb-3" id="login">
+
+      <div class="section-heading">
+
+        <div class="section-heading-icon">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <div>
+          <h2>البوابة الإدارية</h2>
+          <p>نظام إدارة الفوج الإلكتروني</p>
+        </div>
+
+      </div>
+
+      <div class="login-card">
+
+        <div class="row g-0">
+
+          <!-- Login Branding -->
+
+          <div class="col-lg-5 d-none d-lg-block">
+
+            <div class="login-brand d-flex flex-column justify-content-center p-5">
+
+              <div class="login-logo mb-4">
+                <img
+                  src="./LOGO KASHEF.png"
+                  alt="شعار الفوج"
+                >
+              </div>
+
+              <small class="text-white-50 mb-2">
+                البوابة الإدارية الداخلية
+              </small>
+
+              <h2 class="fw-bold lh-lg mb-3">
+                إدارة الفوج
+                <br>
+                بشكل منظّم
+              </h2>
+
+              <p class="mb-4">
+                منصة إلكترونية مخصصة للقادة والإدارة
+                لتنظيم المعلومات والأنشطة الكشفية
+                وإدارة شؤون الفوج.
+              </p>
+
+              <div class="d-flex flex-column gap-3">
+
+                <div class="login-feature">
+                  <i class="bi bi-person-check-fill"></i>
+                  حسابات مخصصة للقادة
+                </div>
+
+                <div class="login-feature">
+                  <i class="bi bi-folder-fill"></i>
+                  إدارة المعلومات والبيانات
+                </div>
+
+                <div class="login-feature">
+                  <i class="bi bi-shield-lock-fill"></i>
+                  دخول للحسابات المصرح لها
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Login Form -->
+
+          <div class="col-12 col-lg-7">
+
+            <div class="p-4 p-md-5">
+
+              <span class="login-label mb-3">
+                <i class="bi bi-lock-fill"></i>
+                نظام الإدارة الداخلي
+              </span>
+
+              <h3 class="login-title mb-2">
+                تسجيل الدخول
+              </h3>
+
+              <p class="text-secondary small lh-lg mb-4">
+                أدخل بيانات حسابك للوصول إلى لوحة الإدارة الخاصة بك.
+              </p>
+
+              <form id="loginForm" novalidate>
+
+                <!-- Username -->
+
+                <div class="mb-4">
+
+                  <label for="username" class="form-label">
+                    اسم المستخدم
+                  </label>
+
+                  <div class="input-group login-input-group">
+
+                    <span class="input-group-text">
+                      <i class="bi bi-person"></i>
+                    </span>
+
+                    <input
+                      type="text"
+                      id="username"
+                      class="form-control"
+                      placeholder="أدخل اسم المستخدم"
+                      autocomplete="username"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      required
+                    >
+
+                  </div>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="mb-4">
+
+                  <label for="password" class="form-label">
+                    كلمة المرور
+                  </label>
+
+                  <div class="input-group login-input-group">
+
+                    <span class="input-group-text">
+                      <i class="bi bi-lock"></i>
+                    </span>
+
+                    <input
+                      type="password"
+                      id="password"
+                      class="form-control"
+                      placeholder="أدخل كلمة المرور"
+                      autocomplete="current-password"
+                      required
+                    >
+
+                    <button
+                      type="button"
+                      id="togglePasswordButton"
+                      class="password-toggle"
+                      aria-label="إظهار كلمة المرور"
+                      aria-pressed="false"
+                    >
+                      <i class="bi bi-eye"></i>
+                    </button>
+
+                  </div>
+
+                </div>
+
+                <!-- Login Button -->
+
+                <button
+                  type="submit"
+                  id="loginButton"
+                  class="btn btn-scout login-button w-100 d-flex align-items-center justify-content-center gap-2"
+                >
+
+                  <span
+                    id="loginSpinner"
+                    class="spinner-border spinner-border-sm d-none"
+                    aria-hidden="true"
+                  ></span>
+
+                  <i
+                    id="loginButtonIcon"
+                    class="bi bi-box-arrow-in-left"
+                  ></i>
+
+                  <span id="loginButtonText">
+                    تسجيل الدخول
+                  </span>
+
+                </button>
+
+                <div
+                  id="loginMessage"
+                  class="login-message"
+                  role="alert"
+                  aria-live="polite"
+                ></div>
+
+              </form>
+
+              <div class="text-center mt-4 security-note">
+
+                <i class="bi bi-shield-check me-1"></i>
+
+                هذه البوابة مخصصة للحسابات المصرح لها فقط.
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer class="site-footer mt-5 py-4 py-lg-5">
+
+    <div class="container main-container">
+
+      <div class="row align-items-center gy-4">
+
+        <div class="col-md-7">
+
+          <div class="d-flex align-items-center gap-3">
+
+            <img
+              src="./LOGO KASHEF.png"
+              alt="شعار الفوج"
+              class="footer-logo"
+            >
+
+            <div>
+
+              <h6 class="text-white fw-bold mb-2">
+                جمعية كشافة الرسالة الإسلامية
+              </h6>
+
+              <p class="small mb-0">
+                فوج الإمام الكاظم (ع) - الشياح مارون مسك
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-5">
+
+          <div class="d-flex justify-content-md-end gap-2">
+
+            <a
+              class="footer-social"
+              href="https://wa.me/96176813123"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="واتساب"
+            >
+              <i class="bi bi-whatsapp"></i>
+            </a>
+
+            <a
+              class="footer-social"
+              href="https://www.instagram.com/risalascout_misk"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="إنستغرام"
+            >
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a
+              class="footer-social"
+              href="https://www.facebook.com/share/1EBpw347qB/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="فيسبوك"
+            >
+              <i class="bi bi-facebook"></i>
+            </a>
+
+            <a
+              class="footer-social"
+              href="https://www.tiktok.com/@risalascout_misk"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="تيك توك"
+            >
+              <i class="bi bi-tiktok"></i>
+            </a>
+
+            <a
+              class="footer-social"
+              href="mailto:Risalascoutmisk@gmail.com"
+              aria-label="البريد الإلكتروني"
+            >
+              <i class="bi bi-envelope"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <hr class="footer-divider my-4">
+
+      <div class="row align-items-center gy-2">
+
+        <div class="col-md-6 text-center text-md-start">
+
+          <small>
+            © <span id="currentYear">2026</span>
+            جميع الحقوق محفوظة.
+          </small>
+
+        </div>
+
+        <div class="col-md-6 text-center text-md-end">
+
+          <small>
+            <i class="bi bi-stars me-1" style="color:var(--scout-gold)"></i>
+            كشاف دوماً مستعد
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- Bootstrap JS -->
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script
-    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
-  ></script>
+
+  <!-- Supabase JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 
   <script>
+
+    "use strict";
+
+    /* =========================
+       SUPABASE CONFIGURATION
+    ========================== */
+
     const SUPABASE_URL =
       "https://hubdemnxzldlilyyjoyh.supabase.co";
 
     const SUPABASE_PUBLISHABLE_KEY =
       "sb_publishable_lOM6aOp6NU7nHozpTpsTSA_HfBb-Xqq";
 
-    /*
-      هذا النطاق يجب أن يطابق البريد الذي استخدمته
-      عند إنشاء المستخدمين داخل Supabase.
-
-      مثال:
-      leader1@risalascout.local
-    */
     const EMAIL_DOMAIN =
       "risalascout.local";
 
-    const supabaseClient =
-      window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY,
-        {
-          auth: {
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: true
-          }
+    const supabaseClient = window.supabase?.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
         }
-      );
+      }
+    );
+
+    /*
+      IMPORTANT:
+      Client-side redirects are not access control.
+      Keep Supabase RLS enabled and enforce authorization
+      on every protected page and database operation.
+
+      Supabase authentication has been preserved from
+      the original index page. Live login has not been tested.
+    */
+
+
+    /* =========================
+       DOM ELEMENTS
+    ========================== */
 
     const loginForm =
-      document.getElementById(
-        "loginForm"
-      );
+      document.getElementById("loginForm");
 
     const usernameInput =
-      document.getElementById(
-        "username"
-      );
+      document.getElementById("username");
 
     const passwordInput =
-      document.getElementById(
-        "password"
-      );
+      document.getElementById("password");
 
     const loginButton =
-      document.getElementById(
-        "loginButton"
-      );
+      document.getElementById("loginButton");
 
     const loginButtonText =
-      document.getElementById(
-        "loginButtonText"
-      );
+      document.getElementById("loginButtonText");
+
+    const loginButtonIcon =
+      document.getElementById("loginButtonIcon");
+
+    const loginSpinner =
+      document.getElementById("loginSpinner");
 
     const loginMessage =
-      document.getElementById(
-        "loginMessage"
-      );
+      document.getElementById("loginMessage");
 
     const togglePasswordButton =
-      document.getElementById(
-        "togglePasswordButton"
-      );
+      document.getElementById("togglePasswordButton");
 
-    function showMessage(
-      message,
-      type = "error"
-    ) {
-      loginMessage.textContent =
-        message;
+
+    /* =========================
+       CURRENT YEAR
+    ========================== */
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+
+    /* =========================
+       MOBILE NAVBAR
+    ========================== */
+
+    document
+      .querySelectorAll("#mainNavbar a")
+      .forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+          const navbar =
+            document.getElementById("mainNavbar");
+
+          if (navbar.classList.contains("show")) {
+
+            bootstrap.Collapse
+              .getOrCreateInstance(navbar)
+              .hide();
+
+          }
+
+        });
+
+      });
+
+
+    /* =========================
+       LOGIN MESSAGES
+    ========================== */
+
+    function showMessage(message, type = "error") {
+
+      loginMessage.textContent = message;
 
       loginMessage.className =
         "login-message " + type;
+
     }
 
     function clearMessage() {
+
       loginMessage.textContent = "";
 
       loginMessage.className =
         "login-message";
+
     }
 
-    function setLoading(
-      isLoading
-    ) {
-      loginButton.disabled =
-        isLoading;
 
-      usernameInput.disabled =
-        isLoading;
+    /* =========================
+       LOADING STATE
+    ========================== */
 
-      passwordInput.disabled =
-        isLoading;
+    function setLoading(isLoading) {
 
-      if (isLoading) {
-        loginButtonText.textContent =
-          "جاري تسجيل الدخول...";
-      } else {
-        loginButtonText.textContent =
-          "تسجيل الدخول";
-      }
+      loginButton.disabled = isLoading;
+      usernameInput.disabled = isLoading;
+      passwordInput.disabled = isLoading;
+      togglePasswordButton.disabled = isLoading;
+
+      loginSpinner.classList.toggle(
+        "d-none",
+        !isLoading
+      );
+
+      loginButtonIcon.classList.toggle(
+        "d-none",
+        isLoading
+      );
+
+      loginForm.setAttribute(
+        "aria-busy",
+        String(isLoading)
+      );
+
+      loginButtonText.textContent = isLoading
+        ? "جاري تسجيل الدخول..."
+        : "تسجيل الدخول";
+
     }
 
-    function normalizeUsername(
-      value
-    ) {
+
+    /* =========================
+       USERNAME HELPERS
+    ========================== */
+
+    function normalizeUsername(value) {
+
       return value
         .trim()
         .toLowerCase()
         .replace(/\s+/g, "");
+
     }
 
-    function usernameToEmail(
-      username
-    ) {
-      /*
-        يسمح أيضًا بإدخال البريد كاملًا.
-      */
+    function usernameToEmail(username) {
 
       if (username.includes("@")) {
         return username;
       }
 
-      return (
-        username +
-        "@" +
-        EMAIL_DOMAIN
-      );
+      return username + "@" + EMAIL_DOMAIN;
+
     }
 
-    function getDestination(
-      profile
-    ) {
+
+    /* =========================
+       USER DESTINATION
+    ========================== */
+
+    function getDestination(profile) {
+
+      if (!profile) {
+        return null;
+      }
+
       if (profile.role === "admin") {
         return "./admin.html";
       }
 
       const allowedLeaders = [
+
         "leader1",
         "leader2",
         "leader3",
@@ -553,6 +1876,7 @@
         "leader7",
         "leader8",
         "leader9"
+
       ];
 
       if (
@@ -561,244 +1885,297 @@
           profile.leader_username
         )
       ) {
-        return (
-          "./" +
+
+        return "./" +
           profile.leader_username +
-          ".html"
-        );
+          ".html";
+
       }
 
       return null;
+
     }
 
-    async function loadProfile(
-      userId
-    ) {
-      const {
-        data,
-        error
-      } =
+
+    /* =========================
+       LOAD USER PROFILE
+    ========================== */
+
+    async function loadProfile(userId) {
+
+      const { data, error } =
         await supabaseClient
           .from("profiles")
-          .select(
-            "leader_username, role"
-          )
-          .eq(
-            "id",
-            userId
-          )
+          .select("leader_username, role")
+          .eq("id", userId)
           .single();
 
-      if (error) {
+      if (error || !data) {
+
         throw new Error(
-          "تعذر تحميل ملف الحساب من جدول profiles."
+          "تعذر تحميل ملف الحساب. يرجى التواصل مع الإدارة."
         );
+
       }
 
       return data;
+
     }
 
-    togglePasswordButton
-      .addEventListener(
-        "click",
-        function () {
-          const isHidden =
-            passwordInput.type ===
-            "password";
 
-          passwordInput.type =
-            isHidden
-              ? "text"
-              : "password";
+    /* =========================
+       PASSWORD VISIBILITY
+    ========================== */
 
-          togglePasswordButton.innerHTML =
-            isHidden
-              ? '<i class="bi bi-eye-slash"></i>'
-              : '<i class="bi bi-eye"></i>';
+    togglePasswordButton.addEventListener(
+      "click",
+      function () {
 
-          togglePasswordButton
-            .setAttribute(
-              "aria-label",
-              isHidden
-                ? "إخفاء كلمة المرور"
-                : "إظهار كلمة المرور"
-            );
+        const isHidden =
+          passwordInput.type === "password";
 
-          passwordInput.focus();
+        passwordInput.type =
+          isHidden ? "text" : "password";
+
+        togglePasswordButton.innerHTML =
+          isHidden
+            ? '<i class="bi bi-eye-slash"></i>'
+            : '<i class="bi bi-eye"></i>';
+
+        togglePasswordButton.setAttribute(
+          "aria-label",
+          isHidden
+            ? "إخفاء كلمة المرور"
+            : "إظهار كلمة المرور"
+        );
+
+        togglePasswordButton.setAttribute(
+          "aria-pressed",
+          String(isHidden)
+        );
+
+        passwordInput.focus();
+
+      }
+    );
+
+
+    /* =========================
+       CLEAR FORM MESSAGES
+    ========================== */
+
+    usernameInput.addEventListener(
+      "input",
+      clearMessage
+    );
+
+    passwordInput.addEventListener(
+      "input",
+      clearMessage
+    );
+
+
+    /* =========================
+       LOGIN PROCESS
+    ========================== */
+
+    loginForm.addEventListener(
+      "submit",
+      async function (event) {
+
+        event.preventDefault();
+
+        clearMessage();
+
+        if (!supabaseClient) {
+
+          showMessage(
+            "تعذر الاتصال بنظام تسجيل الدخول. يرجى تحديث الصفحة."
+          );
+
+          return;
+
         }
-      );
 
-    usernameInput
-      .addEventListener(
-        "input",
-        clearMessage
-      );
+        const username =
+          normalizeUsername(usernameInput.value);
 
-    passwordInput
-      .addEventListener(
-        "input",
-        clearMessage
-      );
+        const password =
+          passwordInput.value;
 
-    loginForm
-      .addEventListener(
-        "submit",
-        async function (
-          event
-        ) {
-          event.preventDefault();
+        if (!username || !password) {
 
-          clearMessage();
+          showMessage(
+            "يرجى إدخال اسم المستخدم وكلمة المرور."
+          );
 
-          const username =
-            normalizeUsername(
-              usernameInput.value
-            );
-
-          const password =
-            passwordInput.value;
-
-          if (
-            !username ||
-            !password
-          ) {
-            showMessage(
-              "يرجى إدخال اسم المستخدم وكلمة المرور."
-            );
-
-            return;
+          if (!username) {
+            usernameInput.focus();
+          } else {
+            passwordInput.focus();
           }
 
-          setLoading(true);
+          return;
 
-          try {
-            const email =
-              usernameToEmail(
-                username
-              );
+        }
 
-            const {
-              data: authData,
-              error: authError
-            } =
-              await supabaseClient
-                .auth
-                .signInWithPassword({
-                  email: email,
-                  password: password
-                });
+        setLoading(true);
 
-            if (authError) {
-              throw new Error(
-                "اسم المستخدم أو كلمة المرور غير صحيحة."
-              );
-            }
+        let authenticated = false;
+        let redirecting = false;
 
-            if (
-              !authData ||
-              !authData.user
-            ) {
-              throw new Error(
-                "لم يتم إنشاء جلسة تسجيل دخول."
-              );
-            }
+        try {
 
-            const profile =
-              await loadProfile(
-                authData.user.id
-              );
+          const email =
+            usernameToEmail(username);
 
-            const destination =
-              getDestination(
-                profile
-              );
+          const {
+            data: authData,
+            error: authError
+          } = await supabaseClient
+            .auth
+            .signInWithPassword({
+              email: email,
+              password: password
+            });
 
-            if (!destination) {
-              await supabaseClient
-                .auth
-                .signOut();
+          if (authError) {
 
-              throw new Error(
-                "هذا الحساب غير مرتبط بصفحة صالحة."
-              );
-            }
-
-            showMessage(
-              "تم تسجيل الدخول بنجاح. جاري فتح الحساب...",
-              "success"
+            throw new Error(
+              "اسم المستخدم أو كلمة المرور غير صحيحة."
             );
 
-            window.location.replace(
-              destination
-            );
-          } catch (error) {
-            console.error(error);
+          }
 
-            if (
-              error instanceof Error
-            ) {
-              showMessage(
-                error.message
-              );
-            } else {
-              showMessage(
-                "حدث خطأ غير متوقع أثناء تسجيل الدخول."
-              );
+          authenticated = true;
+
+          if (!authData?.user) {
+
+            throw new Error(
+              "لم يتم إنشاء جلسة تسجيل دخول."
+            );
+
+          }
+
+          const profile =
+            await loadProfile(authData.user.id);
+
+          const destination =
+            getDestination(profile);
+
+          if (!destination) {
+
+            throw new Error(
+              "هذا الحساب غير مرتبط بصفحة صالحة. يرجى التواصل مع الإدارة."
+            );
+
+          }
+
+          showMessage(
+            "تم تسجيل الدخول بنجاح. جاري فتح الحساب...",
+            "success"
+          );
+
+          redirecting = true;
+
+          window.location.replace(destination);
+
+        } catch (error) {
+
+          if (authenticated) {
+
+            try {
+              await supabaseClient.auth.signOut();
+            } catch {
+              // Keep the original login error.
             }
 
-            passwordInput.value = "";
+          }
+
+          showMessage(
+
+            error instanceof Error
+
+              ? error.message
+
+              : "حدث خطأ غير متوقع أثناء تسجيل الدخول."
+
+          );
+
+          passwordInput.value = "";
+
+        } finally {
+
+          if (!redirecting) {
+
+            setLoading(false);
 
             passwordInput.focus();
-          } finally {
-            setLoading(false);
+
           }
+
         }
-      );
+
+      }
+    );
+
+
+    /* =========================
+       EXISTING SESSION
+    ========================== */
 
     async function redirectExistingSession() {
-      try {
-        const {
-          data: {
-            session
-          },
-          error
-        } =
-          await supabaseClient
-            .auth
-            .getSession();
 
-        if (
-          error ||
-          !session ||
-          !session.user
-        ) {
+      if (!supabaseClient) {
+        return;
+      }
+
+      try {
+
+        const {
+          data: { session },
+          error
+        } = await supabaseClient.auth.getSession();
+
+        if (error || !session?.user) {
           return;
         }
 
         const profile =
-          await loadProfile(
-            session.user.id
-          );
+          await loadProfile(session.user.id);
 
         const destination =
-          getDestination(
-            profile
-          );
+          getDestination(profile);
 
         if (destination) {
-          window.location.replace(
-            destination
-          );
+
+          window.location.replace(destination);
+
+        } else {
+
+          await supabaseClient.auth.signOut();
+
         }
-      } catch (error) {
-        console.error(
-          "Existing session error:",
-          error
-        );
+
+      } catch {
+
+        try {
+
+          await supabaseClient.auth.signOut();
+
+        } catch {
+
+          // Allow the user to retry signing in.
+
+        }
+
       }
+
     }
 
     redirectExistingSession();
+
   </script>
+
 </body>
 </html>
