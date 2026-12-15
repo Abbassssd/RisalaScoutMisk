@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6E20A0">
+<meta name="robots" content="noindex">
+<title>تسجيل الدخول | فوج الإمام الكاظم (ع)</title>
+<link rel="icon" type="image/png" href="./LOGO KASHEF.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="./assets/css/main.css">
+</head>
+<body>
+<main class="auth">
+  <div class="auth-card">
+    <img class="logo" src="./LOGO KASHEF.png" alt="شعار كشافة الرسالة الإسلامية">
+    <h1>تسجيل الدخول</h1>
+    <p class="sub">فوج الإمام الكاظم (ع) - الشياح مارون مسك</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="username">اسم المستخدم</label>
+        <div class="in"><input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div></div>
+      <div class="field"><label for="password">كلمة المرور</label>
+        <div class="in"><input id="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="eye" id="eye" aria-label="إظهار كلمة المرور" aria-pressed="false"><i class="bi bi-eye"></i></button></div></div>
+      <button class="btn" id="submit" type="submit" style="width:100%">
+        <span id="btnText">تسجيل الدخول</span></button>
+      <div id="msg" class="msg" role="alert" aria-live="polite"></div>
+    </form>
+    <a class="back" href="./index.html">العودة إلى الموقع</a>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+"use strict";
+/* Authentication logic preserved from the original index.html:
+   same Supabase project, same username -> email mapping, same profiles lookup and routing. */
+const SUPABASE_URL="https://hubdemnxzldlilyyjoyh.supabase.co";
+const SUPABASE_KEY="sb_publishable_lOM6aOp6NU7nHozpTpsTSA_HfBb-Xqq";
+const EMAIL_DOMAIN="risalascout.local";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+const $=id=>document.getElementById(id);
+const LEADERS=["leader1","leader2","leader3","leader4","leader5","leader6","leader7","leader8","leader9"];
+
+const say=(t,type="error")=>{$("msg").textContent=t;$("msg").className="msg "+type};
+const clear=()=>{$("msg").textContent="";$("msg").className="msg"};
+const busy=b=>{["submit","username","password","eye"].forEach(i=>$(i).disabled=b);
+  $("btnText").textContent=b?"جاري تسجيل الدخول...":"تسجيل الدخول";$("loginForm").setAttribute("aria-busy",String(b))};
+const toEmail=u=>u.includes("@")?u:u+"@"+EMAIL_DOMAIN;
+
+function destination(p){
+  if(!p)return null;
+  if(p.role==="admin")return "./admin.html";
+  if(p.role==="leader"&&LEADERS.includes(p.leader_username))return "./"+p.leader_username+".html";
+  return null;
+}
+async function loadProfile(id){
+  const {data,error}=await sb.from("profiles").select("leader_username, role").eq("id",id).single();
+  if(error||!data)throw new Error("تعذر تحميل ملف الحساب. يرجى التواصل مع الإدارة.");
+  return data;
+}
+
+$("eye").onclick=()=>{
+  const hide=$("password").type==="password";
+  $("password").type=hide?"text":"password";
+  $("eye").innerHTML=hide?'<i class="bi bi-eye-slash"></i>':'<i class="bi bi-eye"></i>';
+  $("eye").setAttribute("aria-label",hide?"إخفاء كلمة المرور":"إظهار كلمة المرور");
+  $("eye").setAttribute("aria-pressed",String(hide));
+};
+$("username").oninput=$("password").oninput=clear;
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();clear();
+  const username=$("username").value.trim().toLowerCase().replace(/\s+/g,"");
+  const password=$("password").value;
+  if(!username||!password){say("يرجى إدخال اسم المستخدم وكلمة المرور.");return}
+  busy(true);let authed=false,redirecting=false;
+  try{
+    const {data,error}=await sb.auth.signInWithPassword({email:toEmail(username),password});
+    if(error)throw new Error("اسم المستخدم أو كلمة المرور غير صحيحة.");
+    authed=true;
+    if(!data?.user)throw new Error("لم يتم إنشاء جلسة تسجيل دخول.");
+    const dest=destination(await loadProfile(data.user.id));
+    if(!dest)throw new Error("هذا الحساب غير مرتبط بصفحة صالحة. يرجى التواصل مع الإدارة.");
+    say("تم تسجيل الدخول بنجاح. جاري فتح الحساب...","success");
+    redirecting=true;location.replace(dest);
+  }catch(err){
+    if(authed){try{await sb.auth.signOut()}catch{}}
+    say(err instanceof Error?err.message:"حدث خطأ غير متوقع أثناء تسجيل الدخول.");
+    $("password").value="";
+  }finally{
+    if(!redirecting){busy(false);$("password").focus()}
+  }
+});
+
+/* The auto-redirect for an existing session now lives ONLY on this page,
+   so signed-in users can still browse the public news homepage. */
+(async()=>{
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session?.user)return;
+    const dest=destination(await loadProfile(session.user.id));
+    if(dest)location.replace(dest);else await sb.auth.signOut();
+  }catch{try{await sb.auth.signOut()}catch{}}
+})();
+</script>
+</body>
+</html>
