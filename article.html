@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6E20A0">
+<title>خبر | فوج الإمام الكاظم (ع)</title>
+<link rel="icon" type="image/png" href="./LOGO KASHEF.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="./assets/css/main.css">
+<style>
+.art{max-width:760px;margin:28px auto 0}
+.art h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.55;color:var(--deep);margin:10px 0}
+.art .cover{width:100%;border-radius:14px;margin:18px 0;cursor:zoom-in}
+.body p{font-size:1.1rem;line-height:2.1;margin:0 0 16px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:22px 0}
+.shots img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.video{position:relative;aspect-ratio:16/9;margin:18px 0}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,3,16,.95);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .2s}.lb img.z{transform:scale(2)}
+.lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.lb .x{top:calc(var(--sat) + 14px);right:14px}.lb .p{right:12px;top:50%}.lb .n{left:12px;top:50%}
+.lb .c{position:absolute;bottom:calc(var(--sab) + 16px);color:#fff;font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap bar">
+ <a class="brand" href="./index.html"><img src="./LOGO KASHEF.png" alt="شعار الفوج"><span><b>فوج الإمام الكاظم (ع)</b><small>الشياح - مارون مسك</small></span></a>
+ <a class="btn ghost" href="./index.html" style="min-height:40px">الرئيسية</a></div></header>
+
+<main class="wrap"><article class="art" id="art"><div class="skeleton"></div></article>
+ <section class="block" id="relWrap" hidden><div class="sec-head"><h2>أخبار ذات صلة</h2></div><div class="grid" id="rel"></div></section>
+</main>
+<div class="lb" id="lb" role="dialog" aria-label="معرض الصور"><button class="x" id="lx" aria-label="إغلاق">×</button>
+ <button class="p" id="lp" aria-label="السابقة"><i class="bi bi-chevron-right"></i></button><img id="li" alt=""><button class="n" id="ln" aria-label="التالية"><i class="bi bi-chevron-left"></i></button><div class="c" id="lc"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+"use strict";
+const sb=window.supabase.createClient("https://hubdemnxzldlilyyjoyh.supabase.co","sb_publishable_lOM6aOp6NU7nHozpTpsTSA_HfBb-Xqq",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>d?new Date(d).toLocaleDateString("ar-LB",{year:"numeric",month:"long",day:"numeric"}):"";
+let imgs=[],idx=0;
+
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null}
+function show(i){idx=(i+imgs.length)%imgs.length;$("li").src=imgs[idx];$("li").classList.remove("z");$("lc").textContent=(idx+1)+" / "+imgs.length;$("lb").classList.add("on")}
+function close(){$("lb").classList.remove("on")}
+
+async function load(){
+  const slug=new URLSearchParams(location.search).get("s");
+  const box=$("art");
+  if(!slug){box.innerHTML='<div class="empty">الخبر غير موجود.</div>';return}
+  const {data:a,error}=await sb.from("news_articles").select("id,title,excerpt,content,cover_image_url,published_at,category_id,news_categories(name)").eq("slug",slug).eq("status","published").maybeSingle();
+  if(error||!a){box.innerHTML='<div class="empty">الخبر غير موجود أو لم يعد متاحاً. <a href="./index.html" style="color:var(--purple)">العودة للرئيسية</a></div>';return}
+  const {data:media}=await sb.from("news_media").select("media_type,url,caption").eq("article_id",a.id).order("display_order");
+  const photos=(media||[]).filter(m=>m.media_type==="image"),vids=(media||[]).filter(m=>m.media_type==="link");
+  imgs=[a.cover_image_url,...photos.map(p=>p.url)].filter(Boolean);
+  document.title=a.title+" | فوج الإمام الكاظم (ع)";
+  const paras=a.content.split(/\n+/).filter(Boolean).map(p=>"<p>"+esc(p)+"</p>").join("");
+  box.innerHTML=`${a.news_categories?.name?`<span class="cat">${esc(a.news_categories.name)}</span>`:""}
+   <h1>${esc(a.title)}</h1><div class="meta"><span>${fmt(a.published_at)}</span></div>
+   ${a.cover_image_url?`<img class="cover" data-i="0" src="${esc(a.cover_image_url)}" alt="${esc(a.title)}">`:""}
+   ${a.excerpt?`<p style="font-size:1.15rem;color:var(--muted)">${esc(a.excerpt)}</p>`:""}
+   <div class="body">${paras}</div>
+   ${vids.map(v=>ytId(v.url)?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}" title="فيديو" loading="lazy" allowfullscreen></iframe></div>`:"").join("")}
+   ${photos.length?`<div class="shots">${photos.map((p,i)=>`<img data-i="${i+(a.cover_image_url?1:0)}" src="${esc(p.url)}" alt="${esc(p.caption||"")}" loading="lazy">`).join("")}</div>`:""}
+   <div class="share"><a class="btn" id="wa" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> مشاركة</a>
+   <button class="btn ghost" id="cp"><i class="bi bi-link-45deg"></i> نسخ الرابط</button><a class="btn ghost" href="./index.html">العودة للأخبار</a></div>`;
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(a.title+"\n"+location.href);
+  $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$("cp").textContent="تم النسخ"}catch{prompt("انسخ الرابط:",location.href)}};
+  box.querySelectorAll("img[data-i]").forEach(i=>i.onclick=()=>show(+i.dataset.i));
+  if(a.category_id){
+    const {data:r}=await sb.from("news_articles").select("slug,title,excerpt,cover_image_url,published_at").eq("status","published").eq("category_id",a.category_id).neq("id",a.id).order("published_at",{ascending:false}).limit(3);
+    if(r&&r.length){$("rel").innerHTML=r.map(x=>`<a class="card" href="./article.html?s=${encodeURIComponent(x.slug)}"><div class="ph">${x.cover_image_url?`<img src="${esc(x.cover_image_url)}" alt="" loading="lazy">`:""}</div><div class="tx"><h3>${esc(x.title)}</h3><div class="meta">${fmt(x.published_at)}</div></div></a>`).join("");$("relWrap").hidden=false}
+  }
+}
+$("lx").onclick=close;$("lp").onclick=()=>show(idx+1);$("ln").onclick=()=>show(idx-1);
+$("li").onclick=e=>e.target.classList.toggle("z");
+$("lb").addEventListener("click",e=>{if(e.target===$("lb"))close()});
+document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("on"))return;
+  if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(idx+1);if(e.key==="ArrowRight")show(idx-1)});
+let sx=0;$("lb").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("lb").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(d<0?idx+1:idx-1)});
+load();
+</script>
+</body>
+</html>

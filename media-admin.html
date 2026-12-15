@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6E20A0">
+<meta name="robots" content="noindex">
+<title>إدارة الأخبار | فوج الإمام الكاظم (ع)</title>
+<link rel="icon" type="image/png" href="./LOGO KASHEF.png">
+<link rel="stylesheet" href="./assets/css/main.css">
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:calc(var(--sat) + 12px) 0 12px}
+.top img{width:44px;height:44px}.top h1{margin:0;font-size:1.15rem;color:var(--deep);margin-inline-end:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.panel h2{margin:0 0 14px;font-size:1.1rem;color:var(--deep)}
+.f{margin-bottom:14px}.f label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}
+.f input[type=text],.f select,.f textarea,.f input[type=url]{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#FBF9FD;color:var(--ink)}
+.f textarea{min-height:200px;resize:vertical}
+.f input[type=file]{width:100%;font-size:15px}
+.chk{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}.chk label{display:flex;gap:8px;align-items:center}
+.chk input{width:20px;height:20px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:8px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn{flex:1;min-width:140px}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--lav);flex:none}
+.item .t{flex:1;min-width:0}.item .t b{display:block;line-height:1.5}
+.badge{font-size:.75rem;padding:1px 9px;border-radius:6px;background:var(--lav);color:var(--purple)}
+.badge.pub{background:#ECFDF3;color:var(--ok)}
+.item button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.item button.del{color:var(--danger);border-color:#FECDC9}
+.prog{display:none;margin:12px 0;padding:12px;border-radius:10px;background:var(--lav);color:var(--deep)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><img src="./LOGO KASHEF.png" alt=""><h1>إدارة الأخبار</h1>
+  <a class="btn ghost" href="./index.html" style="min-height:40px">الموقع</a>
+  <button class="btn ghost" id="out" style="min-height:40px">خروج</button></div>
+
+ <div id="state" class="empty">جاري التحقق من الحساب...</div>
+
+ <div id="app" hidden>
+  <div class="panel">
+   <h2>خبر جديد</h2>
+   <div class="f"><label for="title">العنوان *</label><input type="text" id="title" maxlength="200"></div>
+   <div class="f"><label for="excerpt">وصف قصير</label><input type="text" id="excerpt" maxlength="500"></div>
+   <div class="f"><label for="cat">التصنيف</label><select id="cat"></select></div>
+   <div class="f"><label for="content">نص الخبر *</label><textarea id="content"></textarea></div>
+   <div class="f"><label for="cover">الصورة الرئيسية *</label><input type="file" id="cover" accept="image/*"><div class="thumbs" id="coverPrev"></div></div>
+   <div class="f"><label for="gallery">صور إضافية (يمكن اختيار عدة صور)</label><input type="file" id="gallery" accept="image/*" multiple><div class="thumbs" id="galPrev"></div></div>
+   <div class="f"><label for="yt">رابط فيديو يوتيوب (اختياري)</label><input type="url" id="yt" placeholder="https://youtu.be/..." dir="ltr"></div>
+   <div class="chk"><label><input type="checkbox" id="feat">خبر مميز</label><label><input type="checkbox" id="brk">خبر عاجل</label></div>
+   <div class="prog" id="prog" role="status"></div>
+   <div id="msg" class="msg" role="alert"></div>
+   <div class="acts" style="margin-top:12px">
+    <button class="btn ghost" id="draft">حفظ كمسودة</button>
+    <button class="btn" id="pub">نشر</button></div>
+  </div>
+  <div class="panel"><h2>الأخبار السابقة</h2><div id="list"></div></div>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+"use strict";
+const sb=window.supabase.createClient("https://hubdemnxzldlilyyjoyh.supabase.co","sb_publishable_lOM6aOp6NU7nHozpTpsTSA_HfBb-Xqq",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BUCKET="news-media";let user=null,busy=false;
+
+const say=(t,type="error")=>{$("msg").textContent=t;$("msg").className="msg "+type};
+const progress=t=>{$("prog").style.display=t?"block":"none";$("prog").textContent=t||""};
+
+async function init(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){location.replace("./login.html");return}
+  user=session.user;
+  const {data:ok,error}=await sb.rpc("can_publish");
+  if(error){$("state").textContent="تعذر التحقق من الصلاحيات. تأكد من تشغيل ملف قاعدة البيانات.";return}
+  if(!ok){$("state").textContent="ليس لديك صلاحية نشر الأخبار. تواصل مع الإدارة.";return}
+  $("state").hidden=true;$("app").hidden=false;
+  const {data:cats}=await sb.from("news_categories").select("id,name").order("sort_order");
+  $("cat").innerHTML=(cats||[]).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  loadList();
+}
+
+function preview(input,box){
+  box.innerHTML="";
+  [...input.files].forEach(f=>{const i=new Image();i.src=URL.createObjectURL(f);i.onload=()=>URL.revokeObjectURL(i.src);box.appendChild(i)});
+}
+$("cover").onchange=()=>preview($("cover"),$("coverPrev"));
+$("gallery").onchange=()=>preview($("gallery"),$("galPrev"));
+
+async function compress(file,max=1600){
+  const bmp=await createImageBitmap(file);
+  const s=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.82));
+}
+async function upload(articleId,file){
+  const blob=await compress(file);
+  const path=articleId+"/"+crypto.randomUUID()+".jpg";
+  const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:"image/jpeg",cacheControl:"31536000"});
+  if(error)throw error;
+  return {path,url:sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl};
+}
+
+async function save(status){
+  if(busy)return;
+  const title=$("title").value.trim(),content=$("content").value.trim(),cover=$("cover").files[0],gallery=[...$("gallery").files];
+  const yt=$("yt").value.trim();
+  if(title.length<3){say("اكتب عنواناً للخبر.");return}
+  if(!content){say("اكتب نص الخبر.");return}
+  if(status==="published"&&!cover){say("اختر الصورة الرئيسية قبل النشر.");return}
+  if(yt&&!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(yt)){say("رابط الفيديو يجب أن يكون من يوتيوب.");return}
+  busy=true;["draft","pub"].forEach(i=>$(i).disabled=true);say("","");$("msg").className="msg";
+  let id=null;
+  try{
+    progress("جاري إنشاء الخبر...");
+    const {data:art,error}=await sb.from("news_articles").insert({
+      slug:"n-"+Date.now().toString(36),title,excerpt:$("excerpt").value.trim()||null,content,
+      category_id:$("cat").value||null,status:"draft",is_featured:$("feat").checked,is_breaking:$("brk").checked,author_id:user.id
+    }).select("id").single();
+    if(error)throw error;id=art.id;
+    const patch={};
+    if(cover){progress("جاري رفع الصورة الرئيسية...");const u=await upload(id,cover);patch.cover_image_url=u.url;patch.cover_path=u.path}
+    const rows=[];
+    for(let i=0;i<gallery.length;i++){progress(`جاري رفع الصورة ${i+1} من ${gallery.length}...`);
+      const u=await upload(id,gallery[i]);rows.push({article_id:id,media_type:"image",storage_path:u.path,url:u.url,display_order:i})}
+    if(yt)rows.push({article_id:id,media_type:"link",url:yt,display_order:100});
+    if(rows.length){const {error:e}=await sb.from("news_media").insert(rows);if(e)throw e}
+    if(status==="published")patch.published_at=new Date().toISOString();
+    patch.status=status;
+    progress("جاري الحفظ...");
+    const {error:e2}=await sb.from("news_articles").update(patch).eq("id",id);
+    if(e2)throw e2;
+    progress("");say(status==="published"?"تم نشر الخبر بنجاح.":"تم حفظ المسودة.","success");
+    ["title","excerpt","content","yt"].forEach(i=>$(i).value="");
+    ["cover","gallery"].forEach(i=>$(i).value="");$("coverPrev").innerHTML=$("galPrev").innerHTML="";
+    $("feat").checked=$("brk").checked=false;
+    loadList();
+  }catch(e){
+    console.error(e);progress("");
+    say(id?"تم حفظ الخبر كمسودة لكن حدث خطأ في الرفع. افتح قائمة الأخبار وأعد المحاولة.":"تعذر حفظ الخبر: "+(e.message||"خطأ غير معروف"));
+    loadList();
+  }finally{busy=false;["draft","pub"].forEach(i=>$(i).disabled=false)}
+}
+$("draft").onclick=()=>save("draft");
+$("pub").onclick=()=>save("published");
+
+async function loadList(){
+  const {data,error}=await sb.from("news_articles").select("id,slug,title,status,cover_image_url,cover_path,created_at").order("created_at",{ascending:false}).limit(30);
+  if(error){$("list").innerHTML='<div class="empty">تعذر تحميل الأخبار.</div>';return}
+  if(!data.length){$("list").innerHTML='<div class="empty">لا توجد أخبار بعد.</div>';return}
+  $("list").innerHTML=data.map(a=>`<div class="item" data-id="${esc(a.id)}">
+    ${a.cover_image_url?`<img src="${esc(a.cover_image_url)}" alt="" loading="lazy">`:'<img alt="">'}
+    <div class="t"><b>${esc(a.title)}</b><span class="badge ${a.status==="published"?"pub":""}">${a.status==="published"?"منشور":a.status==="draft"?"مسودة":"مؤرشف"}</span></div>
+    <button data-a="toggle" data-s="${esc(a.status)}">${a.status==="published"?"إخفاء":"نشر"}</button>
+    <button class="del" data-a="del">حذف</button></div>`).join("");
+}
+$("list").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const id=b.closest(".item").dataset.id;b.disabled=true;
+  try{
+    if(b.dataset.a==="toggle"){
+      const pub=b.dataset.s!=="published";
+      const {error}=await sb.from("news_articles").update(pub?{status:"published",published_at:new Date().toISOString()}:{status:"draft"}).eq("id",id);
+      if(error)throw error;
+    }else{
+      if(!confirm("هل أنت متأكد من حذف هذا الخبر وصوره نهائياً؟")){b.disabled=false;return}
+      const [{data:m},{data:a}]=await Promise.all([sb.from("news_media").select("storage_path").eq("article_id",id),sb.from("news_articles").select("cover_path").eq("id",id).single()]);
+      const paths=[...(m||[]).map(x=>x.storage_path),a?.cover_path].filter(Boolean);
+      if(paths.length)await sb.storage.from(BUCKET).remove(paths);
+      const {error}=await sb.from("news_articles").delete().eq("id",id);
+      if(error)throw error;
+    }
+    loadList();
+  }catch(err){alert("تعذر تنفيذ العملية: "+(err.message||""));b.disabled=false}
+});
+$("out").onclick=async()=>{try{await sb.auth.signOut()}finally{location.replace("./login.html")}};
+init();
+</script>
+</body>
+</html>
