@@ -15,6 +15,26 @@
 <link rel="apple-touch-icon" href="./LOGO KASHEF.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="./assets/css/main.css">
+<style>
+.carousel{padding:0}
+.slide{position:absolute;inset:0;display:block;color:#fff;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.slide.on{opacity:1;visibility:visible}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,6,45,.92),rgba(30,6,45,.1) 65%)}
+.carousel::after{display:none}
+.slide h2{margin:8px 0;font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.5}
+.slide p{margin:0 0 14px;opacity:.9}.slide .meta{color:rgba(255,255,255,.85)}
+.car{position:absolute;top:50%;z-index:5;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:1.2rem;cursor:pointer}
+.car.nx{left:10px}.car.pv{right:10px}
+.dots{position:absolute;top:12px;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:8px}
+.dot{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
+.dot[aria-current=true]{background:#fff;width:26px;border-radius:6px}
+.hot{background:#B42318}.imp{background:#B7791F}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+@media(min-width:760px){.mag .card:first-child{grid-column:span 2}.mag .card:first-child .ph{aspect-ratio:21/9}.mag .card:first-child h3{font-size:1.35rem}}
+</style>
 </head>
 <body>
 
@@ -59,7 +79,8 @@
 
   <section class="block" id="latest">
     <div class="sec-head"><h2>آخر الأخبار</h2><a href="./news.html" style="color:var(--purple)">كل الأخبار</a></div>
-    <div class="grid" id="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid mag" id="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
     <button class="btn ghost more" id="more" hidden>عرض المزيد</button>
   </section>
 
@@ -102,35 +123,65 @@ const img=a=>a.cover_image_url?`<img src="${esc(a.cover_image_url)}" alt="" load
 const cat=a=>a.news_categories?.name?`<span class="cat">${esc(a.news_categories.name)}</span>`:"";
 
 function card(a){
-  return `<a class="card" href="${url(a)}"><div class="ph">${img(a)}</div><div class="tx">${cat(a)}
+  return `<a class="card" href="${url(a)}"><div class="ph">${img(a)}</div><div class="tx">${badge(a)}${cat(a)}
   <h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><div class="meta"><span>${fmt(a.published_at)}</span></div></div></a>`;
 }
 
+const badge=a=>a.priority>=2?'<span class="cat hot">مهم جداً</span> ':a.priority===1?'<span class="cat imp">مهم</span> ':"";
+const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let catId=null;
+const ordered=(q,p)=>p?q.order("priority",{ascending:false}).order("published_at",{ascending:false}):q.order("published_at",{ascending:false});
+/* Uses the priority column when it exists; falls back safely if the 002 database update was not run yet. */
+async function tryP(build){let r=await build(true);if(r.error)r=await build(false);return r}
+
+let slides=[],cur=0,timer=null;
+function go(i){cur=(i+slides.length)%slides.length;
+  document.querySelectorAll("#lead .slide").forEach((el,k)=>el.classList.toggle("on",k===cur));
+  document.querySelectorAll("#lead .dot").forEach((d,k)=>d.setAttribute("aria-current",String(k===cur)))}
+const stop=()=>clearInterval(timer);
+function play(){stop();if(slides.length>1&&!reduce())timer=setInterval(()=>go(cur+1),6000)}
+
 async function loadLead(){
-  const {data,error}=await sb.from("news_articles").select(SEL).eq("status","published").eq("is_featured",true)
-    .order("published_at",{ascending:false}).limit(1);
-  const a=!error&&data&&data[0];
-  $("lead").innerHTML=a
-    ? `<a class="lead" href="${url(a)}">${img(a)}<div class="lead-body">${cat(a)}<h2>${esc(a.title)}</h2><p>${esc(a.excerpt)}</p>
-       <div class="meta"><span>${fmt(a.published_at)}</span></div></div></a>`
-    : `<div class="masthead"><img src="./LOGO KASHEF.png" alt="شعار الفوج"><h1>جمعية كشافة الرسالة الإسلامية</h1>
-       <p>فوج الإمام الكاظم (ع) - الشياح مارون مسك</p></div>`;
+  const r=await tryP(p=>ordered(sb.from("news_articles").select(p?SEL+",priority":SEL).eq("status","published").eq("is_featured",true),p).limit(5));
+  slides=!r.error&&r.data?r.data:[];
+  if(!slides.length){
+    $("lead").innerHTML='<div class="masthead"><img src="./LOGO KASHEF.png" alt="شعار الفوج"><h1>جمعية كشافة الرسالة الإسلامية</h1><p>فوج الإمام الكاظم (ع) - الشياح مارون مسك</p></div>';return}
+  const many=slides.length>1;
+  $("lead").innerHTML='<div class="lead carousel" role="region" aria-roledescription="carousel" aria-label="الأخبار المميزة">'+
+    slides.map((a,i)=>`<a class="slide${i?"":" on"}" href="${url(a)}">${img(a)}<div class="lead-body">${badge(a)}${cat(a)}<h2>${esc(a.title)}</h2><p>${esc(a.excerpt)}</p><div class="meta"><span>${fmt(a.published_at)}</span></div></div></a>`).join("")+
+    (many?'<button class="car pv" aria-label="السابق"><i class="bi bi-chevron-right"></i></button><button class="car nx" aria-label="التالي"><i class="bi bi-chevron-left"></i></button><div class="dots">'+slides.map((_,i)=>`<button class="dot" data-i="${i}" aria-label="الخبر ${i+1}" aria-current="${i===0}"></button>`).join("")+"</div>":"")+"</div>";
+  const box=$("lead");
+  box.onclick=e=>{const t=e.target.closest(".car,.dot");if(!t)return;e.preventDefault();
+    go(t.classList.contains("dot")?+t.dataset.i:t.classList.contains("nx")?cur+1:cur-1);play()};
+  box.onmouseenter=stop;box.onmouseleave=play;
+  let sx=0;box.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;stop()},{passive:true});
+  box.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(d<0?cur+1:cur-1);play()});
+  play();
 }
 
+let bi=[],bc=0;
 async function loadBreaking(){
-  const {data,error}=await sb.from("news_articles").select("slug,title").eq("status","published").eq("is_breaking",true)
-    .order("published_at",{ascending:false}).limit(1);
-  if(error||!data||!data[0])return;
-  $("breakingLink").textContent=data[0].title;
-  $("breakingLink").href=url(data[0]);
-  $("breaking").hidden=false;
+  const r=await tryP(p=>ordered(sb.from("news_articles").select(p?"slug,title,priority":"slug,title").eq("status","published").eq("is_breaking",true),p).limit(5));
+  bi=!r.error&&r.data?r.data:[];if(!bi.length)return;
+  const set=()=>{$("breakingLink").textContent=bi[bc].title;$("breakingLink").href=url(bi[bc])};
+  set();$("breaking").hidden=false;
+  if(bi.length>1&&!reduce())setInterval(()=>{bc=(bc+1)%bi.length;set()},5000);
+}
+
+async function loadChips(){
+  const {data}=await sb.from("news_categories").select("id,name").order("sort_order");
+  if(!data||!data.length)return;
+  $("chips").innerHTML='<button class="chip on" data-id="">الكل</button>'+data.map(c=>`<button class="chip" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join("");
+  $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;catId=b.dataset.id||null;
+    document.querySelectorAll("#chips .chip").forEach(x=>x.classList.toggle("on",x===b));offset=0;loadMore()};
 }
 
 async function loadMore(){
-  const btn=$("more"); btn.disabled=true;
-  const {data,error}=await sb.from("news_articles").select(SEL).eq("status","published")
-    .order("published_at",{ascending:false}).range(offset,offset+PAGE-1);
-  const grid=$("grid");
+  const btn=$("more");btn.disabled=true;const grid=$("grid");
+  if(offset===0)grid.innerHTML='<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+  const r=await tryP(p=>{let q=ordered(sb.from("news_articles").select(p?SEL+",priority":SEL).eq("status","published"),p).range(offset,offset+PAGE-1);
+    if(catId)q=q.eq("category_id",catId);return q});
+  const data=r.data,error=r.error;
   if(offset===0)grid.innerHTML="";
   if(error){
     if(offset===0)grid.innerHTML='<div class="empty" style="grid-column:1/-1">تعذر تحميل الأخبار حالياً. يرجى المحاولة لاحقاً.</div>';
@@ -142,7 +193,7 @@ async function loadMore(){
   }
   grid.insertAdjacentHTML("beforeend",data.map(card).join(""));
   offset+=data.length;
-  btn.hidden=data.length<PAGE; btn.disabled=false;
+  btn.hidden=data.length<PAGE;btn.disabled=false;
 }
 
 async function loadContacts(){
@@ -160,10 +211,10 @@ $("burger").onclick=()=>toggle(true);
 $("drawerBg").onclick=()=>toggle(false);
 $("drawer").addEventListener("click",e=>{if(e.target.closest("a"))toggle(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
-$("more").onclick=loadMore;
+$("more").onclick=()=>loadMore();
 $("year").textContent=new Date().getFullYear();
 
-loadLead(); loadBreaking(); loadMore(); loadContacts();
+loadLead(); loadBreaking(); loadChips(); loadMore(); loadContacts();
 </script>
 </body>
 </html>
