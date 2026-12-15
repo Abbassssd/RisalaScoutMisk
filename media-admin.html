@@ -48,7 +48,8 @@
    <div class="f"><label for="content">نص الخبر *</label><textarea id="content"></textarea></div>
    <div class="f"><label for="cover">الصورة الرئيسية *</label><input type="file" id="cover" accept="image/*"><div class="thumbs" id="coverPrev"></div></div>
    <div class="f"><label for="gallery">صور إضافية (يمكن اختيار عدة صور)</label><input type="file" id="gallery" accept="image/*" multiple><div class="thumbs" id="galPrev"></div></div>
-   <div class="f"><label for="yt">رابط فيديو يوتيوب (اختياري)</label><input type="url" id="yt" placeholder="https://youtu.be/..." dir="ltr"></div>
+   <div class="f"><label for="yt">روابط (اختياري) - رابط في كل سطر</label><textarea id="yt" dir="ltr" style="min-height:90px" placeholder="https://www.instagram.com/reel/...&#10;https://youtu.be/...&#10;https://www.facebook.com/..."></textarea><small style="color:var(--muted)">يوتيوب وإنستغرام يظهران داخل الخبر، وأي رابط آخر (فيسبوك، تيك توك، موقع) يظهر كزر.</small></div>
+   <div class="f"><label for="prio">الأهمية</label><select id="prio"><option value="0">عادي</option><option value="1">مهم</option><option value="2">مهم جداً (يظهر أولاً)</option></select></div>
    <div class="chk"><label><input type="checkbox" id="feat">خبر مميز</label><label><input type="checkbox" id="brk">خبر عاجل</label></div>
    <div class="prog" id="prog" role="status"></div>
    <div id="msg" class="msg" role="alert"></div>
@@ -109,18 +110,19 @@ async function upload(articleId,file){
 async function save(status){
   if(busy)return;
   const title=$("title").value.trim(),content=$("content").value.trim(),cover=$("cover").files[0],gallery=[...$("gallery").files];
-  const yt=$("yt").value.trim();
+  const links=$("yt").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
   if(title.length<3){say("اكتب عنواناً للخبر.");return}
   if(!content){say("اكتب نص الخبر.");return}
   if(status==="published"&&!cover){say("اختر الصورة الرئيسية قبل النشر.");return}
-  if(yt&&!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(yt)){say("رابط الفيديو يجب أن يكون من يوتيوب.");return}
+  if(links.length>5){say("الحد الأقصى 5 روابط.");return}
+  for(const l of links){let u=null;try{u=new URL(l)}catch{}if(!u||u.protocol!=="https:"){say("كل رابط يجب أن يبدأ بـ https://");return}}
   busy=true;["draft","pub"].forEach(i=>$(i).disabled=true);say("","");$("msg").className="msg";
   let id=null;
   try{
     progress("جاري إنشاء الخبر...");
     const {data:art,error}=await sb.from("news_articles").insert({
       slug:"n-"+Date.now().toString(36),title,excerpt:$("excerpt").value.trim()||null,content,
-      category_id:$("cat").value||null,status:"draft",is_featured:$("feat").checked,is_breaking:$("brk").checked,author_id:user.id
+      category_id:$("cat").value||null,status:"draft",is_featured:$("feat").checked,is_breaking:$("brk").checked,priority:+$("prio").value,author_id:user.id
     }).select("id").single();
     if(error)throw error;id=art.id;
     const patch={};
@@ -128,7 +130,7 @@ async function save(status){
     const rows=[];
     for(let i=0;i<gallery.length;i++){progress(`جاري رفع الصورة ${i+1} من ${gallery.length}...`);
       const u=await upload(id,gallery[i]);rows.push({article_id:id,media_type:"image",storage_path:u.path,url:u.url,display_order:i})}
-    if(yt)rows.push({article_id:id,media_type:"link",url:yt,display_order:100});
+    links.forEach((l,i)=>rows.push({article_id:id,media_type:"link",url:l,display_order:100+i}));
     if(rows.length){const {error:e}=await sb.from("news_media").insert(rows);if(e)throw e}
     if(status==="published")patch.published_at=new Date().toISOString();
     patch.status=status;
@@ -138,7 +140,7 @@ async function save(status){
     progress("");say(status==="published"?"تم نشر الخبر بنجاح.":"تم حفظ المسودة.","success");
     ["title","excerpt","content","yt"].forEach(i=>$(i).value="");
     ["cover","gallery"].forEach(i=>$(i).value="");$("coverPrev").innerHTML=$("galPrev").innerHTML="";
-    $("feat").checked=$("brk").checked=false;
+    $("feat").checked=$("brk").checked=false;$("prio").value="0";
     loadList();
   }catch(e){
     console.error(e);progress("");
