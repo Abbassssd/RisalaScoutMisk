@@ -1,0 +1,11 @@
+{
+  "organization": "جمعية كشافة الرسالة الإسلامية",
+  "group": "فوج الإمام الكاظم (ع)",
+  "location": "الشياح - مارون مسك",
+  "tagline": "كشاف دوماً مستعد",
+  "url": "https://risalascoutmisk.com",
+  "brandColor": "#6E20A0",
+  "logo": "./LOGO KASHEF.png",
+  "newsMode": "supabase",
+  "newsPerPage": 9
+}
