@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6E20A0">
+<title>الأخبار | فوج الإمام الكاظم (ع)</title>
+<link rel="icon" type="image/png" href="./LOGO KASHEF.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="./assets/css/main.css">
+<style>
+.page-title{margin:30px 0 4px;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--deep)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tools input{flex:1;min-width:180px;height:46px;padding:0 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.shots img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.video{position:relative;aspect-ratio:16/9}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
+.ig{display:block;width:100%;max-width:540px;height:640px;margin:0 auto;border:0;border-radius:12px;background:#fff}
+.vbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.vbox h3{margin:10px 4px 2px;font-size:1rem;color:var(--deep)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,3,16,.95);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.lb .x{top:calc(var(--sat) + 14px);right:14px}.lb .p{right:12px;top:50%}.lb .n{left:12px;top:50%}.lb .c{position:absolute;bottom:calc(var(--sab) + 16px);color:#fff}
+.about p{font-size:1.1rem;line-height:2.1;max-width:720px}
+</style>
+</head>
+<body>
+<div id="siteHeader"></div>
+<main class="wrap">
+<h1 class="page-title">الأخبار</h1>
+<div class="tools"><input type="search" id="q" placeholder="ابحث في الأخبار..." aria-label="بحث"></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+<button class="btn ghost more" id="more" hidden>عرض المزيد</button>
+</main>
+<div id="siteFooter"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="./assets/js/common.js"></script>
+<script>
+const PAGE=12,SEL="id,slug,title,excerpt,cover_image_url,published_at,news_categories(name)";
+let off=0,cat=new URLSearchParams(location.search).get("cat")||"",catId=null,term="";
+async function run(reset){
+  if(reset){off=0;$("grid").innerHTML='<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>'}
+  let q=sb.from("news_articles").select(SEL).eq("status","published").order("published_at",{ascending:false}).range(off,off+PAGE-1);
+  if(catId)q=q.eq("category_id",catId);
+  if(term)q=q.ilike("title","%"+term.replace(/[%,]/g," ")+"%");
+  const {data,error}=await q;
+  if(reset)$("grid").innerHTML="";
+  if(error){$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">تعذر تحميل الأخبار.</div>';$("more").hidden=true;return}
+  if(!data.length&&off===0){$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">لا توجد أخبار مطابقة.</div>';$("more").hidden=true;return}
+  $("grid").insertAdjacentHTML("beforeend",data.map(card).join(""));off+=data.length;$("more").hidden=data.length<PAGE;
+}
+(async()=>{
+  const {data}=await sb.from("news_categories").select("id,name,slug").order("sort_order");
+  const cs=data||[];const cur=cs.find(c=>c.slug===cat);catId=cur?cur.id:null;
+  $("chips").innerHTML=`<button class="chip ${catId?"":"on"}" data-id="">الكل</button>`+cs.map(c=>`<button class="chip ${c.id===catId?"on":""}" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join("");
+  $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;catId=b.dataset.id||null;
+    document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));run(true)};
+  run(true);
+})();
+let tm;$("q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{term=e.target.value.trim();run(true)},350)};
+$("more").onclick=()=>run(false);
+</script>
+</body></html>
