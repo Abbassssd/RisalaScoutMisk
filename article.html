@@ -16,6 +16,7 @@
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:22px 0}
 .shots img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in}
 .video{position:relative;aspect-ratio:16/9;margin:18px 0}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
+.ig{display:block;width:100%;max-width:540px;height:640px;margin:18px auto;border:0;border-radius:12px;background:#fff}
 .share{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,3,16,.95);display:none;align-items:center;justify-content:center;touch-action:pan-y}
 .lb.on{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .2s}.lb img.z{transform:scale(2)}
@@ -45,6 +46,8 @@ const fmt=d=>d?new Date(d).toLocaleDateString("ar-LB",{year:"numeric",month:"lon
 let imgs=[],idx=0;
 
 function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null}
+function igUrl(u){const m=String(u).match(/instagram\.com\/(p|reel|tv)\/([\w-]+)/);return m?"https://www.instagram.com/"+m[1]+"/"+m[2]+"/embed":null}
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch{return "رابط"}};
 function show(i){idx=(i+imgs.length)%imgs.length;$("li").src=imgs[idx];$("li").classList.remove("z");$("lc").textContent=(idx+1)+" / "+imgs.length;$("lb").classList.add("on")}
 function close(){$("lb").classList.remove("on")}
 
@@ -64,7 +67,7 @@ async function load(){
    ${a.cover_image_url?`<img class="cover" data-i="0" src="${esc(a.cover_image_url)}" alt="${esc(a.title)}">`:""}
    ${a.excerpt?`<p style="font-size:1.15rem;color:var(--muted)">${esc(a.excerpt)}</p>`:""}
    <div class="body">${paras}</div>
-   ${vids.map(v=>ytId(v.url)?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}" title="فيديو" loading="lazy" allowfullscreen></iframe></div>`:"").join("")}
+   ${vids.map(v=>ytId(v.url)?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}" title="فيديو" loading="lazy" allowfullscreen></iframe></div>`:igUrl(v.url)?`<iframe class="ig" src="${esc(igUrl(v.url))}" title="منشور إنستغرام" loading="lazy" allowfullscreen scrolling="no"></iframe>`:/^https?:\/\//i.test(v.url)?`<p><a class="btn ghost" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-left"></i> ${esc(host(v.url))}</a></p>`:"").join("")}
    ${photos.length?`<div class="shots">${photos.map((p,i)=>`<img data-i="${i+(a.cover_image_url?1:0)}" src="${esc(p.url)}" alt="${esc(p.caption||"")}" loading="lazy">`).join("")}</div>`:""}
    <div class="share"><a class="btn" id="wa" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> مشاركة</a>
    <button class="btn ghost" id="cp"><i class="bi bi-link-45deg"></i> نسخ الرابط</button><a class="btn ghost" href="./index.html">العودة للأخبار</a></div>`;
