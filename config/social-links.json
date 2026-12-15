@@ -1,0 +1,11 @@
+{
+  "initiativeForm": "https://forms.gle/RW4CjDCHsLL3wog4A",
+  "links": [
+    { "id": "whatsapp-group", "title": "مجموعة واتساب", "text": "الأنشطة والإعلانات والمغامرات الكشفية", "icon": "bi-people-fill", "color": "#128c5e", "url": "https://chat.whatsapp.com/FG38J7rySja5vX4jMWk8bG?mode=gi_t" },
+    { "id": "whatsapp", "title": "واتساب مباشر", "text": "للاستفسارات والتسجيل والتواصل المباشر", "icon": "bi-whatsapp", "color": "#128c5e", "url": "https://wa.me/96176813123?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D9%81%D9%88%D8%AC." },
+    { "id": "instagram", "title": "إنستغرام", "text": "صور وريلز وذكريات كشفية", "icon": "bi-instagram", "color": "#c13584", "url": "https://www.instagram.com/risalascout_misk?igsh=anRzazlyMWk8bG&utm_source=qr" },
+    { "id": "facebook", "title": "فيسبوك", "text": "أخبار وفعاليات وتحديثات الفوج", "icon": "bi-facebook", "color": "#1877f2", "url": "https://www.facebook.com/share/1EBpw347qB/?mibextid=wwXIfr" },
+    { "id": "tiktok", "title": "تيك توك", "text": "لحظات كشفية وفيديوهات قصيرة", "icon": "bi-tiktok", "color": "#202020", "url": "https://www.tiktok.com/@risalascout_misk?_r=1&_t=ZS-981JjfdDDPh" },
+    { "id": "email", "title": "البريد الإلكتروني", "text": "للاستفسارات والتعاون والتسجيل", "icon": "bi-envelope-fill", "color": "#6E20A0", "url": "mailto:Risalascoutmisk@gmail.com" }
+  ]
+}
