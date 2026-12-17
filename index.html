@@ -37,7 +37,7 @@
 </style>
 </head>
 <body>
-
+ 
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="./index.html">
@@ -48,6 +48,7 @@
       <a href="./index.html" aria-current="page">الرئيسية</a>
       <a href="./news.html">الأخبار</a>
       <a href="./news.html?cat=activities">النشاطات</a>
+      <a href="./archive.html">الأرشيف</a>
       <a href="./about.html">من نحن</a>
       <a href="#contact">تواصل معنا</a>
       <a class="login" href="./login.html">تسجيل الدخول</a>
@@ -55,31 +56,32 @@
     <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><i class="bi bi-list"></i></button>
   </div>
 </header>
-
+ 
 <div class="drawer-bg" id="drawerBg"></div>
 <aside class="drawer" id="drawer" aria-label="القائمة">
   <a href="./index.html">الرئيسية</a>
   <a href="./news.html">الأخبار</a>
   <a href="./news.html?cat=activities">النشاطات</a>
+  <a href="./archive.html">الأرشيف</a>
   <a href="./about.html">من نحن</a>
   <a href="#contact">تواصل معنا</a>
   <a class="login" href="./login.html">تسجيل الدخول</a>
 </aside>
-
+ 
 <div class="breaking" id="breaking" hidden>
   <div class="wrap"><span class="tag">عاجل</span><a id="breakingLink" href="#"></a></div>
 </div>
-
+ 
 <main class="wrap">
   <div id="lead"></div>
-
+ 
   <section class="block" id="latest">
     <div class="sec-head"><h2>آخر الأخبار</h2><a href="./news.html" style="color:var(--purple)">كل الأخبار</a></div>
     <div class="chips" id="chips"></div>
     <div class="grid mag" id="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
     <button class="btn ghost more" id="more" hidden>عرض المزيد</button>
   </section>
-
+ 
   <section class="block" id="contact">
     <div class="sec-head"><h2>تواصل معنا</h2></div>
     <div class="contacts" id="contacts"></div>
@@ -89,7 +91,7 @@
     </div>
   </section>
 </main>
-
+ 
 <footer class="site-footer">
   <div class="wrap">
     <div class="f-brand">
@@ -100,7 +102,7 @@
     <div class="copy">© <span id="year"></span> جميع الحقوق محفوظة · كشاف دوماً مستعد</div>
   </div>
 </footer>
-
+ 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 "use strict";
@@ -108,7 +110,7 @@ const SUPABASE_URL="https://hubdemnxzldlilyyjoyh.supabase.co";
 const SUPABASE_KEY="sb_publishable_lOM6aOp6NU7nHozpTpsTSA_HfBb-Xqq";
 // Public, read-only usage. persistSession is off so visiting the news site never touches a dashboard session.
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-
+ 
 const PAGE=9, SEL="id,slug,title,excerpt,cover_image_url,published_at,is_breaking,news_categories(name)";
 let offset=0;
 const $=id=>document.getElementById(id);
@@ -117,26 +119,27 @@ const fmt=d=>d?new Date(d).toLocaleDateString("ar-LB",{year:"numeric",month:"lon
 const url=a=>"./article.html?s="+encodeURIComponent(a.slug);
 const img=a=>a.cover_image_url?`<img src="${esc(a.cover_image_url)}" alt="" loading="lazy">`:"";
 const cat=a=>a.news_categories?.name?`<span class="cat">${esc(a.news_categories.name)}</span>`:"";
-
+ 
 function card(a){
   return `<a class="card" href="${url(a)}"><div class="ph">${img(a)}</div><div class="tx">${badge(a)}${cat(a)}
   <h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><div class="meta"><span>${fmt(a.published_at)}</span></div></div></a>`;
 }
-
+ 
 const badge=a=>a.priority>=2?'<span class="cat hot">مهم جداً</span> ':a.priority===1?'<span class="cat imp">مهم</span> ':"";
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-let catId=null;
+let catId=null, archiveId=null;
+const ARCHIVE_CATEGORY="أرشيف"; // أخبار هالتصنيف بتطلع بصفحة الأرشيف بس، مش بالرئيسية
 const ordered=(q,p)=>p?q.order("priority",{ascending:false}).order("published_at",{ascending:false}):q.order("published_at",{ascending:false});
 /* Uses the priority column when it exists; falls back safely if the 002 database update was not run yet. */
 async function tryP(build){let r=await build(true);if(r.error)r=await build(false);return r}
-
+ 
 let slides=[],cur=0,timer=null;
 function go(i){cur=(i+slides.length)%slides.length;
   document.querySelectorAll("#lead .slide").forEach((el,k)=>el.classList.toggle("on",k===cur));
   document.querySelectorAll("#lead .dot").forEach((d,k)=>d.setAttribute("aria-current",String(k===cur)))}
 const stop=()=>clearInterval(timer);
 function play(){stop();if(slides.length>1&&!reduce())timer=setInterval(()=>go(cur+1),6000)}
-
+ 
 async function loadLead(){
   const r=await tryP(p=>ordered(sb.from("news_articles").select(p?SEL+",priority":SEL).eq("status","published").eq("is_featured",true),p).limit(5));
   slides=!r.error&&r.data?r.data:[];
@@ -154,7 +157,7 @@ async function loadLead(){
   box.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(d<0?cur+1:cur-1);play()});
   play();
 }
-
+ 
 let bi=[],bc=0;
 async function loadBreaking(){
   const r=await tryP(p=>ordered(sb.from("news_articles").select(p?"slug,title,priority":"slug,title").eq("status","published").eq("is_breaking",true),p).limit(5));
@@ -163,20 +166,21 @@ async function loadBreaking(){
   set();$("breaking").hidden=false;
   if(bi.length>1&&!reduce())setInterval(()=>{bc=(bc+1)%bi.length;set()},5000);
 }
-
+ 
 async function loadChips(){
   const {data}=await sb.from("news_categories").select("id,name").order("sort_order");
   if(!data||!data.length)return;
-  $("chips").innerHTML='<button class="chip on" data-id="">الكل</button>'+data.map(c=>`<button class="chip" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join("");
+  const shown=data.filter(c=>c.name!==ARCHIVE_CATEGORY);
+  $("chips").innerHTML='<button class="chip on" data-id="">الكل</button>'+shown.map(c=>`<button class="chip" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join("");
   $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;catId=b.dataset.id||null;
     document.querySelectorAll("#chips .chip").forEach(x=>x.classList.toggle("on",x===b));offset=0;loadMore()};
 }
-
+ 
 async function loadMore(){
   const btn=$("more");btn.disabled=true;const grid=$("grid");
   if(offset===0)grid.innerHTML='<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
   const r=await tryP(p=>{let q=ordered(sb.from("news_articles").select(p?SEL+",priority":SEL).eq("status","published"),p).range(offset,offset+PAGE-1);
-    if(catId)q=q.eq("category_id",catId);return q});
+    if(catId)q=q.eq("category_id",catId);else if(archiveId)q=q.or("category_id.is.null,category_id.neq."+archiveId);return q});
   const data=r.data,error=r.error;
   if(offset===0)grid.innerHTML="";
   if(error){
@@ -191,7 +195,7 @@ async function loadMore(){
   offset+=data.length;
   btn.hidden=data.length<PAGE;btn.disabled=false;
 }
-
+ 
 async function loadContacts(){
   try{
     const r=await fetch("./config/social-links.json"); const c=await r.json();
@@ -201,7 +205,7 @@ async function loadContacts(){
     $("initiative").href=c.initiativeForm;
   }catch{ $("contacts").innerHTML='<div class="empty">تعذر تحميل روابط التواصل.</div>'; }
 }
-
+ 
 const toggle=o=>{document.body.classList.toggle("menu-open",o);$("burger").setAttribute("aria-expanded",String(o))};
 $("burger").onclick=()=>toggle(true);
 $("drawerBg").onclick=()=>toggle(false);
@@ -209,8 +213,14 @@ $("drawer").addEventListener("click",e=>{if(e.target.closest("a"))toggle(false)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
 $("more").onclick=()=>loadMore();
 $("year").textContent=new Date().getFullYear();
-
-loadLead(); loadBreaking(); loadChips(); loadMore(); loadContacts();
+ 
+async function loadArchiveId(){
+  const {data}=await sb.from("news_categories").select("id").eq("name",ARCHIVE_CATEGORY).maybeSingle();
+  archiveId=data?.id??null;
+}
+ 
+loadLead(); loadBreaking(); loadChips(); loadArchiveId().finally(loadMore); loadContacts();
 </script>
 </body>
 </html>
+ 
