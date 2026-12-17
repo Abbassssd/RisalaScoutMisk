@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6E20A0">
+<title>الأرشيف | فوج الإمام الكاظم (ع) - الشياح مارون مسك</title>
+<meta name="description" content="أرشيف أخبار ونشاطات فوج الإمام الكاظم (ع) - الشياح مارون مسك، مرتّبة حسب السنوات.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="الأرشيف | فوج الإمام الكاظم (ع)">
+<meta property="og:image" content="https://risalascoutmisk.com/LOGO%20KASHEF.png">
+<link rel="icon" type="image/png" href="./LOGO KASHEF.png">
+<link rel="apple-touch-icon" href="./LOGO KASHEF.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="./assets/css/main.css">
+<style>
+.arch-head{padding:28px 0 6px;text-align:center}
+.arch-head h1{margin:0 0 6px;color:var(--purple);font-size:clamp(1.6rem,4vw,2.3rem)}
+.arch-head p{margin:0;color:var(--muted)}
+.years{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0 26px}
+.year{min-width:84px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:800;font-size:1.05rem;transition:.2s}
+.year small{display:block;font-size:.72rem;font-weight:600;opacity:.75}
+.year:hover{border-color:var(--purple)}
+.year.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="./index.html">
+      <img src="./LOGO KASHEF.png" alt="شعار كشافة الرسالة الإسلامية">
+      <span><b>فوج الإمام الكاظم (ع)</b><small>الشياح - مارون مسك</small></span>
+    </a>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./news.html">الأخبار</a>
+      <a href="./news.html?cat=activities">النشاطات</a>
+      <a href="./archive.html" aria-current="page">الأرشيف</a>
+      <a href="./about.html">من نحن</a>
+      <a href="./index.html#contact">تواصل معنا</a>
+      <a class="login" href="./login.html">تسجيل الدخول</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><i class="bi bi-list"></i></button>
+  </div>
+</header>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-label="القائمة">
+  <a href="./index.html">الرئيسية</a>
+  <a href="./news.html">الأخبار</a>
+  <a href="./news.html?cat=activities">النشاطات</a>
+  <a href="./archive.html" aria-current="page">الأرشيف</a>
+  <a href="./about.html">من نحن</a>
+  <a href="./index.html#contact">تواصل معنا</a>
+  <a class="login" href="./login.html">تسجيل الدخول</a>
+</aside>
+
+<main class="wrap">
+  <div class="arch-head">
+    <h1>الأرشيف</h1>
+    <p>أخبار ونشاطات الفوج عبر السنوات. اختر السنة لعرض أخبارها.</p>
+  </div>
+
+  <div class="years" id="years" role="tablist" aria-label="السنوات"></div>
+
+  <section class="block">
+    <div class="sec-head"><h2 id="yearTitle">الأرشيف</h2></div>
+    <div class="grid" id="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-brand">
+      <img src="./LOGO KASHEF.png" alt="">
+      <div><b style="color:#fff">جمعية كشافة الرسالة الإسلامية</b><br><small>فوج الإمام الكاظم (ع) - الشياح مارون مسك</small></div>
+    </div>
+    <div class="f-soc" id="footSocial"></div>
+    <div class="copy">© <span id="year"></span> جميع الحقوق محفوظة · كشاف دوماً مستعد</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+"use strict";
+const SUPABASE_URL="https://hubdemnxzldlilyyjoyh.supabase.co";
+const SUPABASE_KEY="sb_publishable_lOM6aOp6NU7nHozpTpsTSA_HfBb-Xqq";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+
+/* اسم التصنيف اللي بتختاره من لوحة الأخبار لما بدك الخبر يروح عالأرشيف */
+const ARCHIVE_CATEGORY="أرشيف";
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>d?new Date(d).toLocaleDateString("ar-LB",{year:"numeric",month:"long",day:"numeric"}):"";
+const yearOf=d=>d?new Date(d).getFullYear():null;
+const url=a=>"./article.html?s="+encodeURIComponent(a.slug);
+const img=a=>a.cover_image_url?`<img src="${esc(a.cover_image_url)}" alt="" loading="lazy">`:"";
+const card=a=>`<a class="card" href="${url(a)}"><div class="ph">${img(a)}</div><div class="tx">
+  <h3>${esc(a.title)}</h3>${a.excerpt?`<p>${esc(a.excerpt)}</p>`:""}<div class="meta"><span>${fmt(a.published_at)}</span></div></div></a>`;
+
+let byYear=new Map();
+
+function showYear(y,push){
+  document.querySelectorAll("#years .year").forEach(b=>{const on=+b.dataset.y===y;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});
+  $("yearTitle").textContent="أرشيف "+y;
+  $("grid").innerHTML=(byYear.get(y)||[]).map(card).join("");
+  if(push)history.replaceState(null,"","?y="+y);
+}
+
+async function load(){
+  const {data,error}=await sb.from("news_articles")
+    .select("id,slug,title,excerpt,cover_image_url,published_at,news_categories!inner(name)")
+    .eq("status","published").eq("news_categories.name",ARCHIVE_CATEGORY)
+    .order("published_at",{ascending:false}).limit(1000);
+  if(error){$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">تعذر تحميل الأرشيف حالياً. يرجى المحاولة لاحقاً.</div>';return}
+  byYear=new Map();
+  for(const a of data||[]){const y=yearOf(a.published_at);if(!y)continue;if(!byYear.has(y))byYear.set(y,[]);byYear.get(y).push(a)}
+  const years=[...byYear.keys()].sort((a,b)=>b-a);
+  if(!years.length){$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">لا يوجد شيء في الأرشيف بعد.</div>';return}
+  $("years").innerHTML=years.map(y=>`<button class="year" role="tab" data-y="${y}">${y}<small>${byYear.get(y).length} خبر</small></button>`).join("");
+  $("years").onclick=e=>{const b=e.target.closest(".year");if(b)showYear(+b.dataset.y,true)};
+  const asked=+new URLSearchParams(location.search).get("y");
+  showYear(byYear.has(asked)?asked:years[0],false);
+}
+
+async function loadSocial(){
+  try{const c=await (await fetch("./config/social-links.json")).json();
+    $("footSocial").innerHTML=c.links.filter(l=>l.id!=="whatsapp-group").map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.title)}"><i class="bi ${esc(l.icon)}"></i></a>`).join("");
+  }catch{}
+}
+
+const toggle=o=>{document.body.classList.toggle("menu-open",o);$("burger").setAttribute("aria-expanded",String(o))};
+$("burger").onclick=()=>toggle(true);
+$("drawerBg").onclick=()=>toggle(false);
+$("drawer").addEventListener("click",e=>{if(e.target.closest("a"))toggle(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
+$("year").textContent=new Date().getFullYear();
+
+load(); loadSocial();
+</script>
+</body>
+</html>
